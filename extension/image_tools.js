@@ -1,4 +1,4 @@
-// CrispPDF Studio — Client-Side Image Processing, Deskew, Flatten & Document Pagination
+// XsPDF — Client-Side Image Processing, Deskew, Flatten & Document Pagination
 // Runs 100% locally in Chrome via Canvas2D. Releases bitmaps aggressively to keep RAM low.
 
 (function (root) {

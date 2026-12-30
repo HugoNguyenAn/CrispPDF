@@ -1,13 +1,13 @@
-# CrispPDF Studio — Hướng Dẫn Sử Dụng Đầy Đủ (HDSD)
+# XsPDF — Hướng Dẫn Sử Dụng Đầy Đủ (HDSD)
 
-Chào mừng bạn đến với **CrispPDF Studio** — công cụ PDF miễn phí mãi mãi, mã nguồn mở, chạy 100% trên máy bạn. Hướng dẫn này được viết dễ hiểu cho người dùng phổ thông, không cần rành kỹ thuật.
+Chào mừng bạn đến với **XsPDF** — công cụ PDF miễn phí mãi mãi, mã nguồn mở, chạy 100% trên máy bạn. Hướng dẫn này được viết dễ hiểu cho người dùng phổ thông, không cần rành kỹ thuật.
 
 ---
 
 ## Mục lục
 
 1. [Cài đặt trong 30 giây](#1-cài-đặt-trong-30-giây)
-2. [Cách mở CrispPDF Studio](#2-cách-mở-crisppdf-studio)
+2. [Cách mở XsPDF](#2-cách-mở-xspdf)
 3. [Cách 1: Gộp 100+ ảnh, file chữ, HTML hoặc PDF thành 1 PDF gọn nét](#3-cách-1-gộp-100-ảnh-file-chữ-html-hoặc-pdf-thành-1-pdf-gọn-nét)
 4. [Cách 2: Nén file PDF có sẵn mà vẫn sắc nét](#4-cách-2-nén-file-pdf-có-sẵn-mà-vẫn-sắc-nét)
 5. [Cách 3: Cân thẳng trang nghiêng & khử bóng xám (bản scan)](#5-cách-3-cân-thẳng-trang-nghiêng--khử-bóng-xám-bản-scan)
@@ -21,10 +21,10 @@ Chào mừng bạn đến với **CrispPDF Studio** — công cụ PDF miễn ph
 
 ## 1. Cài đặt trong 30 giây
 
-CrispPDF Studio chạy tốt trên **Google Chrome, Microsoft Edge, Brave, Cốc Cốc và Arc**.
+XsPDF chạy tốt trên **Google Chrome, Microsoft Edge, Brave, Cốc Cốc và Arc**.
 
-1. Tải file **`CrispPDF-v1.0.1.zip`** tại [trang Releases mới nhất](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
-2. Nhấp chuột phải → **Extract All… (Giải nén)** vào một thư mục cố định (ví dụ `Documents\CrispPDF`).  
+1. Tải file **`XsPDF-v1.1.0.zip`** tại [trang Releases mới nhất](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
+2. Nhấp chuột phải → **Extract All… (Giải nén)** vào một thư mục cố định (ví dụ `Documents\XsPDF`).  
    *(Lưu ý: đừng xóa thư mục này sau khi cài vì trình duyệt sẽ đọc tiện ích trực tiếp từ đây.)*
 3. Mở trang quản lý tiện ích:
    - Chrome: `chrome://extensions`
@@ -33,15 +33,15 @@ CrispPDF Studio chạy tốt trên **Google Chrome, Microsoft Edge, Brave, Cốc
    - Cốc Cốc: `coccoc://extensions`
 4. Bật công tắc **Developer mode (Chế độ dành cho nhà phát triển)** ở góc trên bên phải.
 5. Bấm **Load unpacked (Tải tiện ích đã giải nén)** rồi chọn thư mục vừa giải nén (thư mục có file `manifest.json`).
-6. Bấm biểu tượng mảnh ghép 🧩 ở góc trên trình duyệt → **ghim 📌 CrispPDF Studio** để mở nhanh bằng 1 click.
+6. Bấm biểu tượng mảnh ghép 🧩 ở góc trên trình duyệt → **ghim 📌 XsPDF** để mở nhanh bằng 1 click.
 
 ---
 
-## 2. Cách mở CrispPDF Studio
+## 2. Cách mở XsPDF
 
-Bấm vào biểu tượng **CrispPDF Studio** trên thanh trình duyệt. Hộp nhỏ sẽ hiện ra với 2 nút:
+Bấm vào biểu tượng **XsPDF** trên thanh trình duyệt. Hộp nhỏ sẽ hiện ra với 2 nút:
 
-- **Anything → Crisp PDF** — chuyển & gộp ảnh, ghi chú, Markdown, HTML, SVG hoặc PDF thành 1 file PDF nét nhẹ.
+- **Anything → XsPDF** — chuyển & gộp ảnh, ghi chú, Markdown, HTML, SVG hoặc PDF thành 1 file PDF nét nhẹ.
 - **Compress, Deskew & Flatten** — nén file PDF có sẵn, cân thẳng trang nghiêng và làm phẳng/khử bóng xám.
 
 Bấm vào nút nào cũng sẽ mở giao diện rộng rãi trên một tab riêng để bạn kéo thả file cực kỳ thoải mái.
@@ -81,11 +81,11 @@ Rất tiện khi gom **ảnh bài giảng, bài tập, hóa đơn, hợp đồng
 3. Chọn **Cách xử lý**:
    - **Lossless gọn cấu trúc (giữ 100% chữ vector)**  
      Hợp nhất cho PDF xuất từ Word, Google Docs, Canva, v.v. Dọn rác và thông tin ẩn nhưng giữ nguyên **chữ sắc nét, bôi đen và tìm kiếm được 100%**.
-   - **Nén nét thông minh**  
+   - **Nén nét thông minh trực tiếp**  
      Hợp nhất cho PDF nặng chứa nhiều ảnh chụp hoặc trang scan. Giảm dung lượng mạnh mà chữ và hình vẫn rõ ràng.
    - **Sửa bản scan: Cân thẳng + Làm phẳng + Nén**  
      Tự động bật xoay thẳng và khử bóng xám — chuyên trị tài liệu/sách chụp bằng điện thoại.
-4. *(Khi chọn Nén nét thông minh hoặc Sửa bản scan)* Chỉnh **Độ nét (DPI)** và thanh **Chất lượng**:
+4. *(Khi chọn Nén nét thông minh trực tiếp hoặc Sửa bản scan)* Chỉnh **Độ nét (DPI)** và thanh **Chất lượng**:
    - **120 DPI:** Gọn nhẹ tối đa để gửi email/Zalo nhanh.
    - **150 DPI *(mặc định)*:** Cân bằng tốt nhất cho xem màn hình & in thường.
    - **200 DPI:** Rất nét cho bảng số liệu hoặc chữ nhỏ.
@@ -100,7 +100,7 @@ Rất tiện khi gom **ảnh bài giảng, bài tập, hóa đơn, hợp đồng
 1. Mở tab **Nén PDF, Cân thẳng & Làm phẳng** và thả file scan vào.
 2. Chọn chế độ **Sửa bản scan: Cân thẳng + Làm phẳng + Nén**.
 3. *(Tùy chọn)* Bật **Chuyển xám sạch (tài liệu chữ)** nếu toàn bộ là chữ đen trên giấy trắng — file sẽ nhỏ hơn và sạch hơn rất nhiều.
-4. Bấm **Tối ưu PDF trên máy**. CrispPDF Studio sẽ kiểm tra từng trang, tự xoay thẳng trang nghiêng, làm sáng đều nền giấy và đóng gói gọn gàng.
+4. Bấm **Tối ưu PDF trên máy**. XsPDF sẽ kiểm tra từng trang, tự xoay thẳng trang nghiêng, làm sáng đều nền giấy và đóng gói gọn gàng.
 
 ---
 
@@ -131,7 +131,7 @@ Sau khi tạo PDF từ ảnh hoặc tối ưu PDF (chế độ Nén nét / Sửa
 
 ## 8. Đổi ngôn ngữ & giao diện
 
-Ở góc trên bên phải của CrispPDF Studio:
+Ở góc trên bên phải của XsPDF:
 
 - **Ngôn ngữ (`EN` / `VI`):** Chuyển đổi nhanh giữa tiếng Anh và tiếng Việt.
 - **Phong cách mùa (`Minimal` / `Tết 2027` / `Noel`):** Giữ tối giản hoặc đổi màu lễ hội cho vui mắt.
@@ -143,22 +143,22 @@ Tất cả tùy chọn được tự động lưu trên máy của bạn.
 
 ## 9. Cách cập nhật phiên bản mới
 
-1. Tải bản `CrispPDF-vX.X.X.zip` mới nhất tại [Releases](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
-2. Giải nén và **chép đè** vào đúng thư mục CrispPDF cũ.
-3. Vào `chrome://extensions` và bấm nút **Tải lại (↻)** trên thẻ **CrispPDF Studio**.
+1. Tải bản `XsPDF-vX.X.X.zip` mới nhất tại [Releases](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
+2. Giải nén và **chép đè** vào đúng thư mục XsPDF cũ.
+3. Vào `chrome://extensions` và bấm nút **Tải lại (↻)** trên thẻ **XsPDF**.
 
 ---
 
 ## 10. Câu hỏi thường gặp (FAQ)
 
-**CrispPDF Studio có thật sự miễn phí mãi mãi không?**  
+**XsPDF có thật sự miễn phí mãi mãi không?**  
 Có! Phát hành theo giấy phép **MIT**, không có gói trả phí, không watermark, không giới hạn số file hay số lượt mỗi ngày.
 
 **File của tôi có bị gửi lên internet không?**  
 Tuyệt đối không. Tiện ích không xin quyền truy cập website nào và không gửi 1 byte dữ liệu nào ra ngoài. Bạn có thể tắt Wi-Fi và dùng bình thường.
 
 **Tại sao có file PDF nhỏ nén Lossless không giảm nhiều?**  
-Nếu file đó vốn đã được tối ưu chặt sẵn, không còn nhiều rác ẩn để cắt bỏ mà giữ nguyên từng điểm ảnh. CrispPDF Studio không tự làm mờ file của bạn chỉ để con số trông đẹp — nếu cần nhỏ hơn nữa, hãy chuyển sang **Nén nét thông minh** (vd `150 DPI`).
+Nếu file đó vốn đã được tối ưu chặt sẵn, không còn nhiều rác ẩn để cắt bỏ mà giữ nguyên từng điểm ảnh. XsPDF không tự làm mờ file của bạn chỉ để con số trông đẹp — nếu cần nhỏ hơn nữa, hãy chuyển sang **Nén nét thông minh trực tiếp** (vd `150 DPI`).
 
 **Xử lý 100+ ảnh có bị đơ máy không?**  
 Không — mỗi ảnh được nén xong sẽ được giải phóng RAM ngay lập tức rồi mới xử lý ảnh tiếp theo.

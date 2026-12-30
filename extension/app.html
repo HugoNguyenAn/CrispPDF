@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CrispPDF Studio — Offline PDF Converter, Compressor & Deskew</title>
+  <title>XsPDF — Offline PDF Converter, Compressor &amp; Deskew</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <img src="icons/icon48.png" alt="CrispPDF Studio" />
+        <img src="icons/icon48.png" alt="XsPDF" />
         <div>
-          <h1>CrispPDF Studio <span class="ver-pill">v1.0.1</span></h1>
+          <h1>XsPDF <span class="ver-pill">v1.1.0</span></h1>
           <small data-i18n="tagline">Convert anything to crisp PDF, compress large files, deskew &amp; flatten — 100% offline</small>
         </div>
       </div>
@@ -32,7 +32,7 @@
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="convert" role="tab" aria-selected="true" data-i18n="tabConvert">📄 Anything → Crisp PDF</button>
+      <button class="tab active" data-tab="convert" role="tab" aria-selected="true" data-i18n="tabConvert">📄 Anything → XsPDF</button>
       <button class="tab" data-tab="optimize" role="tab" aria-selected="false" data-i18n="tabOptimize">✨ Compress, Deskew &amp; Flatten</button>
     </nav>
 
@@ -112,7 +112,7 @@
           </div>
           <div class="field">
             <label for="convFilename" data-i18n="outputName">Output name</label>
-            <input type="text" id="convFilename" value="CrispPDF-Output.pdf" />
+            <input type="text" id="convFilename" value="XsPDF-Output.pdf" />
           </div>
         </div>
 
@@ -214,7 +214,7 @@
           <label data-i18n="engineMode">Processing mode</label>
           <select id="optMode">
             <option value="lossless" data-i18n="modeLossless">Lossless Structural Cleanup (100% vector text)</option>
-            <option value="smart" selected data-i18n="modeSmart">Smart Crisp Compress (High clarity + smaller file)</option>
+            <option value="smart" selected data-i18n="modeSmart">Smart Crisp Direct (Fast, keeps vector text + smaller file)</option>
             <option value="scan" data-i18n="modeScan">Scan Fix: Deskew + Flatten + Compress</option>
           </select>
         </div>
@@ -224,14 +224,14 @@
             <label for="optDpi" data-i18n="targetDpi">Target clarity (DPI)</label>
             <select id="optDpi">
               <option value="120">120 DPI (Compact)</option>
-              <option value="150" selected>150 DPI (Balanced)</option>
-              <option value="200">200 DPI (Crisp)</option>
+              <option value="150">150 DPI (Balanced)</option>
+              <option value="200" selected>200 DPI (Crisp · Best)</option>
               <option value="300">300 DPI (Print)</option>
             </select>
           </div>
           <div class="field">
-            <label for="optQuality"><span data-i18n="qualityLabel">Quality</span>: <b id="optQualVal">84%</b></label>
-            <input type="range" id="optQuality" min="55" max="96" value="84" />
+            <label for="optQuality"><span data-i18n="qualityLabel">Quality</span>: <b id="optQualVal">82%</b></label>
+            <input type="range" id="optQuality" min="55" max="96" value="82" />
           </div>
         </div>
 
@@ -298,6 +298,7 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="pdf_stream_writer.js"></script>
+  <script src="pdf_xobject_optimizer.js"></script>
   <script src="image_tools.js"></script>
   <script type="module" src="app.js"></script>
 </body>

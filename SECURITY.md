@@ -1,16 +1,16 @@
 # Security & Verification
 
-Every official release of **CrispPDF Studio** includes a SHA-256 checksum so you can verify file integrity before loading it in your browser.
+Every official release of **XsPDF** includes a SHA-256 checksum so you can verify file integrity before loading it in your browser.
 
-Verify `CrispPDF-v1.0.1.zip`:
+Verify `XsPDF-v1.1.0.zip`:
 
 - **Windows (PowerShell):**
   ```powershell
-  Get-FileHash CrispPDF-v1.0.1.zip -Algorithm SHA256
+  Get-FileHash XsPDF-v1.1.0.zip -Algorithm SHA256
   ```
 - **macOS / Linux:**
   ```bash
-  sha256sum CrispPDF-v1.0.1.zip
+  sha256sum XsPDF-v1.1.0.zip
   ```
 
 Compare the output with [`SHA256SUMS.txt`](SHA256SUMS.txt). Because the complete extension source lives in [`extension/`](extension/), you can also load it directly from the repository at any time.

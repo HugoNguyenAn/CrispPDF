@@ -1,13 +1,13 @@
-# CrispPDF Studio — Complete User Guide (How to Use)
+# XsPDF — Complete User Guide (How to Use)
 
-Welcome! This guide walks you through everything **CrispPDF Studio** can do in plain, everyday language — no technical background needed.
+Welcome! This guide walks you through everything **XsPDF** can do in plain, everyday language — no technical background needed.
 
 ---
 
 ## Table of Contents
 
 1. [Install in 30 Seconds](#1-install-in-30-seconds)
-2. [How to Open CrispPDF Studio](#2-how-to-open-crisppdf-studio)
+2. [How to Open XsPDF](#2-how-to-open-xspdf)
 3. [Task 1: Turn Photos, Notes or Files Into 1 Crisp PDF](#3-task-1-turn-photos-notes-or-files-into-1-crisp-pdf)
 4. [Task 2: Shrink an Existing PDF Without Losing Clarity](#4-task-2-shrink-an-existing-pdf-without-losing-clarity)
 5. [Task 3: Fix Tilted or Shadowy Scanned PDFs](#5-task-3-fix-tilted-or-shadowy-scanned-pdfs)
@@ -21,23 +21,23 @@ Welcome! This guide walks you through everything **CrispPDF Studio** can do in p
 
 ## 1. Install in 30 Seconds
 
-CrispPDF Studio works on **Google Chrome, Microsoft Edge, Brave, Cốc Cốc, and Arc**.
+XsPDF works on **Google Chrome, Microsoft Edge, Brave, Cốc Cốc, and Arc**.
 
-1. Download **`CrispPDF-v1.0.1.zip`** from the [Releases page](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
-2. Right-click the ZIP file and select **Extract All…** (or unzip it) into a folder you will keep — e.g., `Documents\CrispPDF`.  
+1. Download **`XsPDF-v1.1.0.zip`** from the [Releases page](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
+2. Right-click the ZIP file and select **Extract All…** (or unzip it) into a folder you will keep — e.g., `Documents\XsPDF`.  
    *(Don't delete this folder after installing, because your browser reads the extension from it.)*
 3. Open your browser and type `chrome://extensions` into the address bar (or `edge://extensions` / `brave://extensions`).
 4. Turn on **Developer mode** (toggle switch in the top-right corner).
 5. Click **Load unpacked** and choose the unzipped folder containing `manifest.json`.
-6. Click the puzzle-piece icon 🧩 near the top-right of your browser and click the **pin 📌** next to **CrispPDF Studio**.
+6. Click the puzzle-piece icon 🧩 near the top-right of your browser and click the **pin 📌** next to **XsPDF**.
 
 ---
 
-## 2. How to Open CrispPDF Studio
+## 2. How to Open XsPDF
 
-Click the **CrispPDF Studio** icon in your toolbar. A small popup appears with two shortcuts:
+Click the **XsPDF** icon in your toolbar. A small popup appears with two shortcuts:
 
-- **Anything → Crisp PDF** — combine images, text, Markdown, HTML, SVG, or PDFs into one clean PDF.
+- **Anything → XsPDF** — combine images, text, Markdown, HTML, SVG, or PDFs into one clean PDF.
 - **Compress, Deskew & Flatten** — shrink an existing PDF, straighten crooked pages, or brighten dark/shadowy scans.
 
 Each shortcut opens the spacious full-tab workspace so you can drag and drop files comfortably.
@@ -48,7 +48,7 @@ Each shortcut opens the spacious full-tab workspace so you can drag and drop fil
 
 Perfect for turning **100+ lecture photos**, **receipts**, **homework pages**, **Markdown notes**, or **mixed files** into one neat PDF.
 
-1. Make sure you are on the **Anything → Crisp PDF** tab.
+1. Make sure you are on the **Anything → XsPDF** tab.
 2. **Drag and drop** your files into the big box (or click it to browse). Supported formats:
    - Images: `JPG`, `PNG`, `WebP`, `BMP`, `GIF`, `SVG`
    - Documents: `TXT`, `MD` (Markdown), `HTML`
@@ -78,7 +78,7 @@ Perfect for turning **100+ lecture photos**, **receipts**, **homework pages**, *
 3. Choose the right **Processing mode**:
    - **Lossless Structural Cleanup (100% vector text)**  
      Best for digital PDFs created from Word, Google Docs, or design apps. Removes hidden bloat and optional metadata while keeping every letter, link, and line **100% original and searchable**.
-   - **Smart Crisp Compress**  
+   - **Smart Crisp Direct**  
      Best for heavy PDFs packed with large images or scanned pages. Dramatically reduces file size while keeping text and diagrams clear.
    - **Scan Fix: Deskew + Flatten + Compress**  
      Automatically turns on straightening and shadow removal — ideal for phone-scanned books, forms, or whiteboards.
@@ -97,7 +97,7 @@ Perfect for turning **100+ lecture photos**, **receipts**, **homework pages**, *
 1. Open the **Compress, Deskew & Flatten** tab and drop your scanned PDF.
 2. Select **Scan Fix: Deskew + Flatten + Compress** (this automatically checks **Auto-Deskew** and **Flatten & remove shadows**).
 3. *(Optional)* Turn on **Clean grayscale (documents)** if the document is mostly black text on paper — this makes files even smaller and cleaner.
-4. Click **Optimize PDF Locally**. CrispPDF Studio checks each page individually, rotates tilted pages straight, whitens uneven gray backgrounds, and saves everything into a compact PDF.
+4. Click **Optimize PDF Locally**. XsPDF checks each page individually, rotates tilted pages straight, whitens uneven gray backgrounds, and saves everything into a compact PDF.
 
 ---
 
@@ -128,7 +128,7 @@ After converting images or optimizing a PDF (in Smart Crisp / Scan Fix mode):
 
 ## 8. Customize Language & Themes
 
-In the top-right bar of CrispPDF Studio:
+In the top-right bar of XsPDF:
 
 - **Language (`EN` / `VI`)** — switch instantly between English and Vietnamese.
 - **Season Style (`Minimal` / `Tết 2027` / `Noel`)** — keep it minimal or enjoy festive palettes.
@@ -140,22 +140,22 @@ Your choices are remembered automatically on your computer.
 
 ## 9. How to Update Later
 
-1. Download the newest `CrispPDF-vX.X.X.zip` from [Releases](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
-2. Extract and **replace** the files inside your existing CrispPDF folder.
-3. Open `chrome://extensions` and click the **Reload ↻** icon on **CrispPDF Studio**.
+1. Download the newest `XsPDF-vX.X.X.zip` from [Releases](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
+2. Extract and **replace** the files inside your existing XsPDF folder.
+3. Open `chrome://extensions` and click the **Reload ↻** icon on **XsPDF**.
 
 ---
 
 ## 10. Frequently Asked Questions (FAQ)
 
-**Is CrispPDF Studio really free forever?**  
+**Is XsPDF really free forever?**  
 Yes! It is released under the MIT License with zero paywalls, zero subscriptions, and zero daily limits.
 
 **Are my files uploaded anywhere?**  
-Never. CrispPDF Studio requests zero website/network permissions and processes every file inside your own browser. Turn off Wi-Fi and it works exactly the same.
+Never. XsPDF requests zero website/network permissions and processes every file inside your own browser. Turn off Wi-Fi and it works exactly the same.
 
 **Why did a small PDF barely shrink in Lossless mode?**  
-If a PDF was already tightly optimized, there is very little hidden bloat left to remove without altering pixels. CrispPDF Studio never destroys quality just to force a smaller number — switch to **Smart Crisp** (e.g., 150 DPI) if you need a much smaller file.
+If a PDF was already tightly optimized, there is very little hidden bloat left to remove without altering pixels. XsPDF never destroys quality just to force a smaller number — switch to **Smart Crisp** (e.g., 150 DPI) if you need a much smaller file.
 
 **Can it handle 100+ photos at once?**  
 Yes! Files are processed one by one and cleared from memory right after being written into the PDF, keeping memory usage low.

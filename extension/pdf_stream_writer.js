@@ -1,4 +1,4 @@
-// CrispPDF Studio — Streaming Pure-JS PDF 1.4 Writer
+// XsPDF — Streaming Pure-JS PDF 1.4 Writer
 // Appends compressed JPEG / RGB-Flate / Grayscale-Flate images directly with bounded RAM.
 // Zero external dependencies, works inside Chrome Extension MV3 pages and Web Workers.
 

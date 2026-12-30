@@ -1,9 +1,10 @@
-// CrispPDF Studio v1.0.1 — Main Application Controller (100% Offline, MV3 CSP-safe)
+// XsPDF v1.1.0 — Main Application Controller (100% Offline, MV3 CSP-safe)
 import * as pdfjsLib from "./vendor/pdf.min.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
 
 const { PdfStreamWriter } = window.CrispPdfWriter;
+const { optimizePdfDirect } = window.XsPdfOptimizer;
 const IT = window.CrispImageTools;
 const { PDFDocument } = window.PDFLib;
 
@@ -12,7 +13,7 @@ const I18N = {
   en: {
     tagline: "Convert anything to crisp PDF, compress large files, deskew & flatten — 100% offline",
     offlineBadge: "Zero Uploads · Local Only",
-    tabConvert: "📄 Anything → Crisp PDF",
+    tabConvert: "📄 Anything → XsPDF",
     tabOptimize: "✨ Compress, Deskew & Flatten",
     convDropTitle: "Drop 100+ images, text, Markdown, HTML, SVG or PDFs",
     convDropSub: "Processed one-by-one directly in your browser. Nothing is ever uploaded.",
@@ -59,7 +60,7 @@ const I18N = {
     optSettings: "Optimization Mode",
     engineMode: "Processing mode",
     modeLossless: "Lossless Structural Cleanup (100% vector text)",
-    modeSmart: "Smart Crisp Compress (High clarity + smaller file)",
+    modeSmart: "Smart Crisp Direct (Fast, keeps vector text + smaller file)",
     modeScan: "Scan Fix: Deskew + Flatten + Compress",
     targetDpi: "Target clarity (DPI)",
     qualityLabel: "Quality",
@@ -118,7 +119,7 @@ const I18N = {
     optSettings: "Chế độ tối ưu",
     engineMode: "Cách xử lý",
     modeLossless: "Lossless gọn cấu trúc (giữ 100% chữ vector)",
-    modeSmart: "Nén nét thông minh (rõ đẹp + file nhỏ)",
+    modeSmart: "Nén nét thông minh (nhanh, giữ chữ vector + file nhỏ)",
     modeScan: "Sửa bản scan: Cân thẳng + Làm phẳng + Nén",
     targetDpi: "Độ nét (DPI)",
     qualityLabel: "Chất lượng",
@@ -136,7 +137,7 @@ function applyLang(lang) {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
-  localStorage.setItem("crisppdf_lang", lang);
+  localStorage.setItem("xspdf_lang", lang);
   updateConvCount();
 }
 
@@ -177,7 +178,7 @@ function setProgress(prefix, pct, text, state = "running") {
 
 /* ================= Tabs / Theme / Season / Lang ================= */
 const langSelect = document.getElementById("langSelect");
-const savedLang = localStorage.getItem("crisppdf_lang") || "en";
+const savedLang = localStorage.getItem("xspdf_lang") || localStorage.getItem("crisppdf_lang") || "en";
 langSelect.value = savedLang;
 langSelect.addEventListener("change", () => applyLang(langSelect.value));
 
@@ -404,7 +405,7 @@ document.getElementById("convRunBtn").addEventListener("click", async () => {
   const marginPt = Number(document.getElementById("convMargin").value || 0);
   const doDeskew = document.getElementById("convDeskew").checked;
   const doFlatten = document.getElementById("convFlatten").checked || preset.flatten;
-  const outName = document.getElementById("convFilename").value.trim() || "CrispPDF-Output.pdf";
+  const outName = document.getElementById("convFilename").value.trim() || "XsPDF-Output.pdf";
   const origBytes = convItems.reduce((s, it) => s + (it.file.size || 0), 0);
 
   if (convCompareBefore) URL.revokeObjectURL(convCompareBefore);
@@ -415,8 +416,8 @@ document.getElementById("convRunBtn").addEventListener("click", async () => {
   try {
     const writer = new PdfStreamWriter({
       title: outName.replace(/\.pdf$/i, ""),
-      creator: "CrispPDF Studio v1.0.1",
-      producer: "CrispPDF Studio Offline Engine",
+      creator: "XsPDF v1.1.0",
+      producer: "XsPDF Offline Engine",
     });
 
     const total = convItems.length;
@@ -529,7 +530,7 @@ document.getElementById("convRunBtn").addEventListener("click", async () => {
     setProgress("conv", 100, `Done in ${dt}s`, "done");
     document.getElementById("convOrigSize").textContent = fmtBytes(origBytes);
     document.getElementById("convNewSize").textContent = fmtBytes(convOutputBlob.size);
-    document.getElementById("convSaved").textContent = savedPct >= 0 ? `-${savedPct}%` : `+${Math.abs(savedPct)}%`;
+    document.getElementById("convSaved").textContent = savedPct > 0 ? `-${savedPct}%` : savedPct < 0 ? `+${Math.abs(savedPct)}%` : "0%";
     document.getElementById("convCompareBtn").style.display = convCompareBefore && convCompareAfter ? "" : "none";
     document.getElementById("convResult").classList.add("show");
   } catch (err) {
@@ -541,7 +542,7 @@ document.getElementById("convRunBtn").addEventListener("click", async () => {
 
 document.getElementById("convDownloadBtn").addEventListener("click", () => {
   if (!convOutputBlob) return;
-  const name = document.getElementById("convFilename").value.trim() || "CrispPDF-Output.pdf";
+  const name = document.getElementById("convFilename").value.trim() || "XsPDF-Output.pdf";
   triggerDownload(convOutputBlob, name);
 });
 document.getElementById("convCompareBtn").addEventListener("click", () => openCompare(convCompareBefore, convCompareAfter));
@@ -599,8 +600,8 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
 
   const t0 = performance.now();
   const mode = document.getElementById("optMode").value;
-  const dpi = Number(document.getElementById("optDpi").value || 150);
-  const quality = Number(document.getElementById("optQuality").value || 84) / 100;
+  const dpi = Number(document.getElementById("optDpi").value || 200);
+  const quality = Number(document.getElementById("optQuality").value || 82) / 100;
   const doDeskew = document.getElementById("optDeskew").checked;
   const doFlatten = document.getElementById("optFlatten").checked;
   const doGray = document.getElementById("optGray").checked;
@@ -623,23 +624,50 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
         srcDoc.setAuthor("");
         srcDoc.setSubject("");
         srcDoc.setKeywords([]);
-        srcDoc.setCreator("CrispPDF Studio");
-        srcDoc.setProducer("CrispPDF Studio");
+        srcDoc.setCreator("XsPDF v1.1.0");
+        srcDoc.setProducer("XsPDF v1.1.0");
       }
       setProgress("opt", 75, "Re-packing object streams…", "running");
       const outBytes = await srcDoc.save({ useObjectStreams: true, addDefaultPage: false });
       optOutputBlob = new Blob([outBytes], { type: "application/pdf" });
+      const estSaved = optFile.size > 0 ? Math.round((1 - optOutputBlob.size / optFile.size) * 100) : 0;
+      const hint = estSaved < 5
+        ? (document.documentElement.lang === "vi"
+            ? " · PDF chủ yếu là ảnh nén sẵn, hãy chọn Nén nét thông minh để giảm 40–65%."
+            : " · Mostly pre-compressed images — switch to Smart Crisp Direct to save 40–65%.")
+        : "";
       document.getElementById("optDetailNote").textContent =
-        `Lossless cleanup complete · ${srcDoc.getPageCount()} pages · 100% vector text preserved`;
+        `Lossless cleanup complete · ${srcDoc.getPageCount()} pages · 100% vector & pixels untouched${hint}`;
       document.getElementById("optCompareBtn").style.display = "none";
+    } else if (mode === "smart" && !doDeskew && !doFlatten && optimizePdfDirect) {
+      const res = await optimizePdfDirect(
+        rawBuf,
+        {
+          targetDpi: dpi,
+          quality,
+          maxFallbackDim: Math.max(1600, Math.round(dpi * 11)),
+          grayscale: doGray,
+          stripMeta,
+          appLabel: "XsPDF v1.1.0",
+        },
+        (pct, msg) => setProgress("opt", pct, msg, "running")
+      );
+      optOutputBlob = res.blob;
+      if (res.compareBeforeBlob) optCompareBefore = URL.createObjectURL(res.compareBeforeBlob);
+      if (res.compareAfterBlob) optCompareAfter = URL.createObjectURL(res.compareAfterBlob);
+      const dimPart = res.sampleDim ? ` · ${res.sampleDim}` : "";
+      document.getElementById("optDetailNote").textContent =
+        `${res.pageCount} pages · Direct XObject (${res.replacedCount}/${res.imageCount} images${dimPart}) · ${dpi} DPI · ${Math.round(quality * 100)}% · vector text preserved` +
+        (doGray ? " · grayscale" : "");
+      document.getElementById("optCompareBtn").style.display = optCompareBefore && optCompareAfter ? "" : "none";
     } else {
       setProgress("opt", 5, "Opening PDF stream…", "running");
       const pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(rawBuf) }).promise;
       const numPages = pdfDoc.numPages;
       const writer = new PdfStreamWriter({
         title: stripMeta ? "" : optFile.name.replace(/\.pdf$/i, ""),
-        creator: "CrispPDF Studio v1.0.1",
-        producer: "CrispPDF Studio Offline Engine",
+        creator: "XsPDF v1.1.0",
+        producer: "XsPDF Offline Engine",
       });
 
       const scale = dpi / 72;
@@ -707,7 +735,7 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
     setProgress("opt", 100, `Done in ${dt}s`, "done");
     document.getElementById("optOrigSize").textContent = fmtBytes(optFile.size);
     document.getElementById("optNewSize").textContent = fmtBytes(optOutputBlob.size);
-    document.getElementById("optSaved").textContent = savedPct >= 0 ? `-${savedPct}%` : `+${Math.abs(savedPct)}%`;
+    document.getElementById("optSaved").textContent = savedPct > 0 ? `-${savedPct}%` : savedPct < 0 ? `+${Math.abs(savedPct)}%` : "0%";
     document.getElementById("optResult").classList.add("show");
   } catch (err) {
     setProgress("opt", 0, "Error: " + (err && err.message ? err.message : err), "idle");
@@ -719,7 +747,7 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
 document.getElementById("optDownloadBtn").addEventListener("click", () => {
   if (!optOutputBlob || !optFile) return;
   const base = optFile.name.replace(/\.pdf$/i, "");
-  triggerDownload(optOutputBlob, `${base}-CrispPDF.pdf`);
+  triggerDownload(optOutputBlob, `${base}-XsPDF.pdf`);
 });
 document.getElementById("optCompareBtn").addEventListener("click", () => openCompare(optCompareBefore, optCompareAfter));
 
