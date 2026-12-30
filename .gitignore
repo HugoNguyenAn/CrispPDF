@@ -1,4 +1,4 @@
-release/CrispPDF-v1.0.0.zip
+release/*.zip
 *.tmp
 .DS_Store
 Thumbs.db

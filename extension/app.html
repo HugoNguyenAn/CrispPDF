@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-season="minimal">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrispPDF Studio — Offline PDF Converter, Compressor & Deskew</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="CrispPDF Studio" />
+        <div>
+          <h1>CrispPDF Studio <span class="ver-pill">v1.0.1</span></h1>
+          <small data-i18n="tagline">Convert anything to crisp PDF, compress large files, deskew &amp; flatten — 100% offline</small>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="offline-badge" data-i18n="offlineBadge">Zero Uploads · Local Only</span>
+        <select class="chip-select" id="langSelect" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="vi">VI</option>
+        </select>
+        <select class="chip-select" id="seasonSelect" aria-label="Season theme">
+          <option value="minimal">Minimal</option>
+          <option value="tet">Tết 2027</option>
+          <option value="xmas">Noel</option>
+        </select>
+        <button class="chip-btn" id="themeBtn" type="button">🌓 Theme</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="convert" role="tab" aria-selected="true" data-i18n="tabConvert">📄 Anything → Crisp PDF</button>
+      <button class="tab" data-tab="optimize" role="tab" aria-selected="false" data-i18n="tabOptimize">✨ Compress, Deskew &amp; Flatten</button>
+    </nav>
+
+    <!-- TAB 1: ANYTHING -> PDF -->
+    <section class="panel active" id="panel-convert">
+      <div class="card">
+        <div class="dropzone" id="convDrop">
+          <div class="dz-icon">📥</div>
+          <div class="dz-title" data-i18n="convDropTitle">Drop 100+ images, text, Markdown, HTML, SVG or PDFs</div>
+          <div class="dz-sub" data-i18n="convDropSub">Processed one-by-one directly in your browser. Nothing is ever uploaded.</div>
+          <input type="file" id="convFileInput" multiple accept="image/*,.txt,.md,.markdown,.html,.htm,.svg,.pdf,application/pdf,text/*" />
+        </div>
+
+        <div class="queue-head">
+          <span id="convCount">0 files queued</span>
+          <div>
+            <button class="btn-ghost" id="convAddMore" type="button" data-i18n="addMore">+ Add files</button>
+            <button class="btn-ghost" id="convClear" type="button" data-i18n="clear">Clear</button>
+          </div>
+        </div>
+        <div class="queue-list" id="convQueue"></div>
+      </div>
+
+      <aside class="card">
+        <h2 data-i18n="exportSettings">Export &amp; Compression</h2>
+
+        <div class="field">
+          <label data-i18n="qualityPreset">Compression preset</label>
+          <div class="preset-grid" id="convPresets">
+            <button type="button" class="preset" data-preset="lossless">
+              <strong data-i18n="pLossless">Lossless Safe</strong>
+              <span data-i18n="pLosslessSub">Max clarity</span>
+            </button>
+            <button type="button" class="preset active" data-preset="crisp">
+              <strong data-i18n="pCrisp">Smart Crisp</strong>
+              <span data-i18n="pCrispSub">Sharp &amp; compact</span>
+            </button>
+            <button type="button" class="preset" data-preset="compact">
+              <strong data-i18n="pCompact">Compact</strong>
+              <span data-i18n="pCompactSub">Smallest upload</span>
+            </button>
+            <button type="button" class="preset" data-preset="bwdoc">
+              <strong data-i18n="pBw">B&amp;W Scan</strong>
+              <span data-i18n="pBwSub">Clean white paper</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="convPaper" data-i18n="paperSize">Paper size</label>
+            <select id="convPaper">
+              <option value="fit" data-i18n="fitImage">Fit to content</option>
+              <option value="a4" selected>A4</option>
+              <option value="letter">Letter</option>
+              <option value="legal">Legal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="convOrient" data-i18n="orientation">Orientation</label>
+            <select id="convOrient">
+              <option value="auto" data-i18n="orientAuto">Auto</option>
+              <option value="portrait" data-i18n="orientPortrait">Portrait</option>
+              <option value="landscape" data-i18n="orientLandscape">Landscape</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="convMargin" data-i18n="margin">Margin</label>
+            <select id="convMargin">
+              <option value="0" data-i18n="marginNone">None</option>
+              <option value="18" selected data-i18n="marginSmall">Small</option>
+              <option value="36" data-i18n="marginNormal">Normal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="convFilename" data-i18n="outputName">Output name</label>
+            <input type="text" id="convFilename" value="CrispPDF-Output.pdf" />
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <span>
+            <span data-i18n="optDeskewTitle">Auto-Deskew scans</span>
+            <small data-i18n="optDeskewSub">Straighten tilted document photos</small>
+          </span>
+          <input type="checkbox" id="convDeskew" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <span data-i18n="optFlattenTitle">Flatten &amp; remove shadows</span>
+            <small data-i18n="optFlattenSub">Whiten uneven gray paper lighting</small>
+          </span>
+          <input type="checkbox" id="convFlatten" />
+        </label>
+
+        <button class="btn-primary" id="convRunBtn" type="button" disabled data-i18n="buildPdfBtn">Create Compressed PDF</button>
+
+        <div class="progress-box" id="convProgress">
+          <div class="bar-label"><span id="convProgText">Processing…</span><span id="convProgPct">0%</span></div>
+          <div class="bar-wrap" id="convBarWrap" data-state="idle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="bar" id="convBar">
+              <div class="pf-stack"></div>
+              <div class="pf-riffle"><div class="pf-leaf pf-l1"></div><div class="pf-leaf pf-l2"></div><div class="pf-leaf pf-l3"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card" id="convResult">
+          <div class="stats-row">
+            <div class="stat"><b id="convOrigSize">—</b><span data-i18n="origSize">Original</span></div>
+            <div class="stat"><b id="convNewSize">—</b><span data-i18n="newSize">Compressed</span></div>
+            <div class="stat"><b id="convSaved">—</b><span data-i18n="savedPct">Saved</span></div>
+          </div>
+          <div class="res-actions">
+            <button class="btn-primary" id="convDownloadBtn" type="button" style="margin-top:0" data-i18n="downloadPdf">Download PDF</button>
+            <button class="btn-ghost" id="convCompareBtn" type="button" data-i18n="compareQuality">Compare Quality</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: COMPRESS / DESKEW / FLATTEN EXISTING PDF -->
+    <section class="panel" id="panel-optimize">
+      <div class="card">
+        <div class="dropzone" id="optDrop">
+          <div class="dz-icon">🗜️</div>
+          <div class="dz-title" data-i18n="optDropTitle">Drop an existing PDF to compress, deskew &amp; flatten</div>
+          <div class="dz-sub" data-i18n="optDropSub">Lossless cleanup preserves 100% vector text. Scan mode streams page-by-page to save memory.</div>
+          <input type="file" id="optFileInput" accept=".pdf,application/pdf" />
+        </div>
+
+        <div id="optFileInfo" style="margin-top:14px;display:none;">
+          <div class="q-item">
+            <div class="q-thumb">📕</div>
+            <div class="q-meta">
+              <div class="q-name" id="optFileName">—</div>
+              <div class="q-info" id="optFileMeta">—</div>
+            </div>
+            <button class="ico-btn del" id="optRemoveBtn" type="button" title="Remove">✕</button>
+          </div>
+        </div>
+
+        <div class="notice" id="optLargeNotice" style="display:none;margin-top:12px;" data-i18n="largePdfNote">
+          Large PDF detected. Smart page-by-page streaming will keep memory usage bounded while processing.
+        </div>
+
+        <div class="progress-box" id="optProgress">
+          <div class="bar-label"><span id="optProgText">Preparing…</span><span id="optProgPct">0%</span></div>
+          <div class="bar-wrap" id="optBarWrap" data-state="idle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="bar" id="optBar">
+              <div class="pf-stack"></div>
+              <div class="pf-riffle"><div class="pf-leaf pf-l1"></div><div class="pf-leaf pf-l2"></div><div class="pf-leaf pf-l3"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card" id="optResult">
+          <div class="stats-row">
+            <div class="stat"><b id="optOrigSize">—</b><span data-i18n="origSize">Original</span></div>
+            <div class="stat"><b id="optNewSize">—</b><span data-i18n="newSize">Compressed</span></div>
+            <div class="stat"><b id="optSaved">—</b><span data-i18n="savedPct">Saved</span></div>
+          </div>
+          <div id="optDetailNote" style="font-size:12px;color:var(--text-2);margin-bottom:10px;text-align:center;"></div>
+          <div class="res-actions">
+            <button class="btn-primary" id="optDownloadBtn" type="button" style="margin-top:0" data-i18n="downloadPdf">Download PDF</button>
+            <button class="btn-ghost" id="optCompareBtn" type="button" data-i18n="compareQuality">Compare Quality</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h2 data-i18n="optSettings">Optimization Mode</h2>
+
+        <div class="field">
+          <label data-i18n="engineMode">Processing mode</label>
+          <select id="optMode">
+            <option value="lossless" data-i18n="modeLossless">Lossless Structural Cleanup (100% vector text)</option>
+            <option value="smart" selected data-i18n="modeSmart">Smart Crisp Compress (High clarity + smaller file)</option>
+            <option value="scan" data-i18n="modeScan">Scan Fix: Deskew + Flatten + Compress</option>
+          </select>
+        </div>
+
+        <div class="grid-2" id="optDpiRow">
+          <div class="field">
+            <label for="optDpi" data-i18n="targetDpi">Target clarity (DPI)</label>
+            <select id="optDpi">
+              <option value="120">120 DPI (Compact)</option>
+              <option value="150" selected>150 DPI (Balanced)</option>
+              <option value="200">200 DPI (Crisp)</option>
+              <option value="300">300 DPI (Print)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="optQuality"><span data-i18n="qualityLabel">Quality</span>: <b id="optQualVal">84%</b></label>
+            <input type="range" id="optQuality" min="55" max="96" value="84" />
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <span>
+            <span data-i18n="optDeskewTitle">Auto-Deskew pages</span>
+            <small data-i18n="optDeskewSub">Detects &amp; straightens tilted scans</small>
+          </span>
+          <input type="checkbox" id="optDeskew" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <span data-i18n="optFlattenTitle">Flatten &amp; remove shadows</span>
+            <small data-i18n="optFlattenSub">Turns gray/uneven lighting crisp white</small>
+          </span>
+          <input type="checkbox" id="optFlatten" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <span data-i18n="optGrayTitle">Clean grayscale (documents)</span>
+            <small data-i18n="optGraySub">Extra savings for text-only scans</small>
+          </span>
+          <input type="checkbox" id="optGray" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <span data-i18n="optStripMetaTitle">Strip hidden metadata</span>
+            <small data-i18n="optStripMetaSub">Removes author/software/edit traces</small>
+          </span>
+          <input type="checkbox" id="optStripMeta" checked />
+        </label>
+
+        <button class="btn-primary" id="optRunBtn" type="button" disabled data-i18n="optimizePdfBtn">Optimize PDF Locally</button>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Before / After Compare Modal -->
+  <div class="modal-backdrop" id="cmpModal" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="cmpTitle" data-i18n="cmpTitle">Before / After Quality Check</h3>
+        <button class="btn-ghost" id="cmpClose" type="button">✕ Close</button>
+      </div>
+      <div class="cmp-stage" id="cmpStage">
+        <img id="cmpBeforeImg" alt="Before" />
+        <div class="cmp-after-wrap" id="cmpAfterWrap">
+          <img id="cmpAfterImg" alt="After" />
+        </div>
+        <div class="cmp-divider" id="cmpDivider"></div>
+        <span class="cmp-tag before" data-i18n="beforeLabel">Before</span>
+        <span class="cmp-tag after" data-i18n="afterLabel">After</span>
+      </div>
+      <div class="cmp-slider-row">
+        <span style="font-size:12px;color:var(--muted)" data-i18n="beforeLabel">Before</span>
+        <input type="range" id="cmpRange" min="0" max="100" value="50" />
+        <span style="font-size:12px;color:var(--accent);font-weight:700" data-i18n="afterLabel">After</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="pdf_stream_writer.js"></script>
+  <script src="image_tools.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
