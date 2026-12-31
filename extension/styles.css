@@ -78,10 +78,10 @@ body {
   gap: 12px;
   margin-bottom: 18px;
 }
-.brand { display: flex; align-items: center; gap: 11px; }
-.brand img { width: 38px; height: 38px; border-radius: 10px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1 1 320px; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; flex: 0 0 auto; }
 .brand h1 { font-size: 19px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
-.brand small { color: var(--muted); font-size: 12px; }
+.brand small { color: var(--muted); font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ver-pill {
   font-size: 11px;
   font-weight: 700;
@@ -92,7 +92,8 @@ body {
   border-radius: 999px;
   margin-left: 6px;
 }
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.controls { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; flex: 0 0 auto; }
+@media (max-width: 960px) { .controls { flex-wrap: wrap; } .brand small { white-space: normal; } }
 .chip-btn, .chip-select, .chip-link {
   height: 34px;
   padding: 0 12px;
@@ -106,7 +107,12 @@ body {
   align-items: center;
   gap: 5px;
   text-decoration: none;
+  white-space: nowrap;
 }
+.lang-toggle { gap: 4px; min-width: 68px; justify-content: center; }
+.lang-toggle .lang-code { color: var(--accent); font-weight: 800; }
+.lang-toggle .lang-swap { color: var(--muted); font-size: 11px; }
+.lang-toggle .lang-alt { color: var(--muted); font-weight: 600; }
 .chip-btn:hover, .chip-select:hover, .chip-link:hover { border-color: var(--accent); }
 .star-chip:hover { border-color: #eab308; color: light-dark(#a16207, #facc15); }
 .donate-chip:hover { border-color: #f97316; color: light-dark(#c2410c, #fb923c); }
@@ -121,6 +127,7 @@ body {
   color: var(--ok);
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .offline-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
@@ -144,7 +151,34 @@ body {
   border-radius: 10px;
   cursor: pointer;
   transition: background .15s ease, color .15s ease;
+  white-space: nowrap;
 }
+.switch-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+  background: var(--accent-soft);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.switch-hint-btn {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font: 700 12px/1 system-ui, sans-serif;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter .15s ease, transform .12s ease;
+}
+.switch-hint-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .tab.active {
   background: var(--card);
   color: var(--accent);
@@ -509,6 +543,7 @@ body {
   gap: 7px;
   cursor: pointer;
   text-decoration: none;
+  white-space: nowrap;
   transition: transform .12s ease, border-color .15s ease, background .15s ease, opacity .15s ease;
 }
 .btn-cloud:hover:not(:disabled), .btn-support:hover {

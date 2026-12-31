@@ -12,7 +12,7 @@
       <div class="brand">
         <img src="icons/icon48.png" alt="XsPDF" />
         <div>
-          <h1>XsPDF <span class="ver-pill">v1.2.1</span></h1>
+          <h1>XsPDF <span class="ver-pill">v1.2.2</span></h1>
           <small data-i18n="tagline">Convert anything to crisp PDF, compress large files, deskew &amp; flatten — 100% offline</small>
         </div>
       </div>
@@ -24,10 +24,9 @@
         <button class="chip-btn donate-chip" id="openDonateBtn" type="button">
           <span>☕</span><span data-i18n="donateShort">Donate</span>
         </button>
-        <select class="chip-select" id="langSelect" aria-label="Language">
-          <option value="en">EN</option>
-          <option value="vi">VI</option>
-        </select>
+        <button class="chip-btn lang-toggle" id="langBtn" type="button" title="Switch language EN / VI" aria-label="Switch language">
+          <span class="lang-code">EN</span><span class="lang-swap">⇄</span><span class="lang-alt">VI</span>
+        </button>
         <select class="chip-select" id="seasonSelect" aria-label="Season theme">
           <option value="minimal">Minimal</option>
           <option value="tet">Tết 2027</option>
@@ -38,13 +37,17 @@
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="convert" role="tab" aria-selected="true" data-i18n="tabConvert">📄 Anything → XsPDF</button>
+      <button class="tab active" data-tab="convert" role="tab" aria-selected="true" data-i18n="tabConvert">📄 Make them PDF</button>
       <button class="tab" data-tab="optimize" role="tab" aria-selected="false" data-i18n="tabOptimize">✨ Compress, Deskew &amp; Flatten</button>
     </nav>
 
-    <!-- TAB 1: ANYTHING -> PDF -->
+    <!-- TAB 1: MAKE THEM PDF -->
     <section class="panel active" id="panel-convert">
       <div class="card">
+        <div class="switch-hint" role="note">
+          <span data-i18n="switchToCompressHint">Need to shrink an existing PDF? Switch to the next tab:</span>
+          <button type="button" class="switch-hint-btn" id="jumpToOptimizeBtn" data-i18n="switchToCompressBtn">Compress, Deskew &amp; Flatten →</button>
+        </div>
         <div class="dropzone" id="convDrop">
           <div class="dz-icon">📥</div>
           <div class="dz-title" data-i18n="convDropTitle">Drop 100+ images, text, Markdown, HTML, SVG or PDFs</div>
@@ -66,11 +69,11 @@
           <div class="quick-group">
             <button class="btn-cloud" id="convDriveBtn" type="button" disabled title="Save file and open Google Drive">
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#0F9D58" d="M7.7 3.5L2 13.4l3.1 5.3L10.8 8.8z"/><path fill="#4285F4" d="M10.8 8.8l5.7 9.9H22L16.3 8.8z"/><path fill="#F4B400" d="M16.3 8.8H7.7L10.8 3.5h5.5z"/><path fill="#4285F4" d="M8.2 14l-3.1 4.7h11.4L19.6 14z" opacity=".92"/></svg>
-              <span data-i18n="saveDrive">Save to Google Drive</span>
+              <span data-i18n="saveDrive">Save to Drive</span>
             </button>
-            <button class="btn-cloud" id="convGmailBtn" type="button" disabled title="Save file and compose Gmail">
+            <button class="btn-cloud" id="convGmailBtn" type="button" disabled title="Open Gmail compose (no duplicate download)">
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 3.2L12 13 4 8.2V7l8 4.8L20 7v1.2z"/></svg>
-              <span data-i18n="sendGmail">Send via Gmail</span>
+              <span data-i18n="sendGmail">Gmail</span>
             </button>
           </div>
           <div class="quick-group support-links">
@@ -275,11 +278,11 @@
               <div class="quick-group">
                 <button class="btn-cloud" id="optDriveBtn" type="button" disabled title="Save file and open Google Drive">
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#0F9D58" d="M7.7 3.5L2 13.4l3.1 5.3L10.8 8.8z"/><path fill="#4285F4" d="M10.8 8.8l5.7 9.9H22L16.3 8.8z"/><path fill="#F4B400" d="M16.3 8.8H7.7L10.8 3.5h5.5z"/><path fill="#4285F4" d="M8.2 14l-3.1 4.7h11.4L19.6 14z" opacity=".92"/></svg>
-                  <span data-i18n="saveDrive">Save to Google Drive</span>
+                  <span data-i18n="saveDrive">Save to Drive</span>
                 </button>
-                <button class="btn-cloud" id="optGmailBtn" type="button" disabled title="Save file and compose Gmail">
+                <button class="btn-cloud" id="optGmailBtn" type="button" disabled title="Open Gmail compose (no duplicate download)">
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 3.2L12 13 4 8.2V7l8 4.8L20 7v1.2z"/></svg>
-                  <span data-i18n="sendGmail">Send via Gmail</span>
+                  <span data-i18n="sendGmail">Gmail</span>
                 </button>
               </div>
               <small class="quick-hint" data-i18n="quickShareHint">100% offline — saves the PDF locally &amp; opens Drive/Gmail ready to drop or attach.</small>
@@ -378,7 +381,7 @@
     </section>
 
     <footer class="app-foot">
-      <span>XsPDF v1.2.1 · Free Forever · MIT Open Source · Zero Tracking</span>
+      <span>XsPDF v1.2.2 · Free Forever · MIT Open Source · Zero Tracking</span>
       <span class="app-foot-links">
         <a href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer" data-i18n="starCta">Star on GitHub</a>
         <span>·</span>
@@ -453,6 +456,7 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="pdf_stream_writer.js"></script>
+  <script src="pdf_fast_turbo.js"></script>
   <script src="pdf_xobject_optimizer.js"></script>
   <script src="image_tools.js"></script>
   <script type="module" src="app.js"></script>

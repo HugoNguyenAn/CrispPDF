@@ -1,20 +1,23 @@
-// XsPDF v1.2.1 — Main Application Controller (100% Offline, MV3 CSP-safe)
+// XsPDF v1.2.2 — Main Application Controller (100% Offline, MV3 CSP-safe)
 import * as pdfjsLib from "./vendor/pdf.min.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
 
 const { PdfStreamWriter } = window.CrispPdfWriter;
 const { optimizePdfDirect } = window.XsPdfOptimizer;
+const { optimizePdfTurbo } = window.XsPdfTurbo || {};
 const IT = window.CrispImageTools;
 const { PDFDocument } = window.PDFLib;
 
 /* ================= i18n ================= */
 const I18N = {
   en: {
-    tagline: "Convert anything to crisp PDF, compress large files, deskew & flatten — 100% offline",
-    offlineBadge: "Zero Uploads · Local Only",
-    tabConvert: "📄 Anything → XsPDF",
+    tagline: "Convert to crisp PDF, compress large files, deskew & flatten — 100% offline",
+    offlineBadge: "Zero Uploads · Offline",
+    tabConvert: "📄 Make them PDF",
     tabOptimize: "✨ Compress, Deskew & Flatten",
+    switchToCompressHint: "Need to shrink an existing PDF? Switch to the next tab:",
+    switchToCompressBtn: "Compress, Deskew & Flatten →",
     convDropTitle: "Drop 100+ images, text, Markdown, HTML, SVG or PDFs",
     convDropSub: "Processed one-by-one directly in your browser. Nothing is ever uploaded.",
     addMore: "+ Add files",
@@ -79,9 +82,9 @@ const I18N = {
     saveAsLabel: "File name",
     quickShareLabel: "Save & Share",
     supportLabel: "Free Forever · MIT",
-    saveDrive: "Save to Google Drive",
-    sendGmail: "Send via Gmail",
-    quickShareHint: "100% offline — saves the PDF locally & opens Drive/Gmail ready to drop or attach.",
+    saveDrive: "Save to Drive",
+    sendGmail: "Gmail",
+    quickShareHint: "Downloads once (never duplicates) & opens Drive/Gmail beside you to drop or attach.",
     starHint: "Saved you MBs? A quick ★ helps others find XsPDF.",
     estLabel: "Est. output",
     estInlineLabel: "Estimated size",
@@ -89,10 +92,12 @@ const I18N = {
     rerunQuick: "↻ Apply & Re-run",
   },
   vi: {
-    tagline: "Chuyển mọi tài liệu thành PDF nét nhẹ, nén file lớn, cân thẳng & làm phẳng — 100% offline",
-    offlineBadge: "Không Upload · Chỉ Chạy Máy",
-    tabConvert: "📄 Mọi tài liệu → PDF nén nét",
+    tagline: "Tạo PDF nét nhẹ, nén file lớn, cân thẳng & làm phẳng — 100% offline",
+    offlineBadge: "Không Upload · Offline",
+    tabConvert: "📄 Biến nó thành PDF",
     tabOptimize: "✨ Nén PDF, Cân thẳng & Làm phẳng",
+    switchToCompressHint: "Cần nén giảm file PDF có sẵn? Đổi qua tab kế bên:",
+    switchToCompressBtn: "Nén PDF, Cân thẳng & Làm phẳng →",
     convDropTitle: "Kéo thả 100+ ảnh, text, Markdown, HTML, SVG hoặc PDF",
     convDropSub: "Xử lý cuốn chiếu từng file ngay trên trình duyệt, không gửi dữ liệu đi đâu.",
     addMore: "+ Thêm file",
@@ -148,7 +153,7 @@ const I18N = {
     afterLabel: "Sau",
     starShort: "Star",
     donateShort: "Ủng hộ",
-    starCta: "Tặng 1 ★ GitHub",
+    starCta: "Star GitHub",
     donateCta: "Ủng hộ",
     donateFooter: "☕ Mời ly cafe / Cake QR",
     donateTitle: "☕ Ủng hộ XsPDF",
@@ -157,9 +162,9 @@ const I18N = {
     saveAsLabel: "Tên file",
     quickShareLabel: "Lưu & Chia sẻ",
     supportLabel: "Miễn phí · MIT",
-    saveDrive: "Lưu vào Google Drive",
-    sendGmail: "Gửi qua Gmail",
-    quickShareHint: "100% offline — tải PDF về máy và mở sẵn Drive/Gmail để kéo thả hoặc đính kèm.",
+    saveDrive: "Lưu Drive",
+    sendGmail: "Gmail",
+    quickShareHint: "Tải đúng 1 lần (không tải trùng) & mở sẵn Drive/Gmail bên cạnh để kéo thả/đính kèm.",
     starHint: "Thấy hữu ích? Tặng 1 ★ giúp nhiều người biết đến XsPDF.",
     estLabel: "Ước tính sau nén",
     estInlineLabel: "Dung lượng ước tính",
@@ -175,6 +180,15 @@ function applyLang(lang) {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
+  const langBtn = document.getElementById("langBtn");
+  if (langBtn) {
+    const cur = lang === "vi" ? "VI" : "EN";
+    const alt = lang === "vi" ? "EN" : "VI";
+    const cEl = langBtn.querySelector(".lang-code");
+    const aEl = langBtn.querySelector(".lang-alt");
+    if (cEl) cEl.textContent = cur;
+    if (aEl) aEl.textContent = alt;
+  }
   localStorage.setItem("xspdf_lang", lang);
   updateConvCount();
   if (typeof closeInfoPopover === "function") closeInfoPopover();
@@ -236,8 +250,8 @@ const INFO_TIPS = {
       body: "Instant 0ms conservative estimate based on your file size, DPI, and quality settings. Actual compressed size is often even smaller after exact duplicate-image merging.",
     },
     quickShare: {
-      title: "Save & Share (100% offline)",
-      body: "XsPDF never uploads files anywhere. Clicking Google Drive or Gmail saves the PDF locally to your computer first, then opens Drive/Gmail ready for you to drop or attach.",
+      title: "Save to Drive & Gmail (Zero-Upload Safe)",
+      body: "Because XsPDF runs 100% offline with zero permissions or OAuth, browsers block apps from silently writing to Drive or auto-attaching local files into Gmail. XsPDF downloads your PDF only ONCE (no duplicates on repeat clicks) and opens Drive or Gmail beside you ready to drag, drop, or attach.",
     },
   },
   vi: {
@@ -294,8 +308,8 @@ const INFO_TIPS = {
       body: "Số ước tính an toàn tức thì (0ms) dựa trên dung lượng gốc, DPI và mức Quality. Kết quả thực tế thường còn nhỏ hơn nữa sau khi gộp các ảnh trùng lặp.",
     },
     quickShare: {
-      title: "Lưu & Chia sẻ (100% offline)",
-      body: "XsPDF không upload file lên máy chủ nào. Khi bấm Google Drive hoặc Gmail, file PDF sẽ được tải về máy trước rồi mở sẵn Drive/Gmail để sếp kéo thả hoặc đính kèm.",
+      title: "Lưu Drive & Gmail (An toàn 100% offline)",
+      body: "Vì XsPDF chạy hoàn toàn trên máy (không xin quyền truy cập / không OAuth), trình duyệt chặn web & tiện ích tự đẩy file vào Drive hay tự đính kèm vào Gmail. XsPDF chỉ tải file PDF ĐÚNG 1 LẦN (không tải trùng khi bấm nhiều nút) và mở Drive/Gmail ngay bên cạnh để sếp kéo thả hoặc bấm kẹp giấy.",
     },
   },
 };
@@ -435,22 +449,55 @@ function setCloudButtonsEnabled(prefix, on) {
   if (g) g.disabled = !on;
 }
 
+const savedBlobKeys = new Set();
+function makeSavedKey(blob, safeName) {
+  return `${safeName}|${blob ? blob.size : 0}`;
+}
+
+function downloadOnceIfNeeded(blob, rawName) {
+  const safeName = ensurePdfName(rawName);
+  const key = makeSavedKey(blob, safeName);
+  if (savedBlobKeys.has(key)) {
+    return { saved: safeName, alreadySaved: true };
+  }
+  triggerDownload(blob, safeName);
+  savedBlobKeys.add(key);
+  return { saved: safeName, alreadySaved: false };
+}
+
+function openSideBySide(url) {
+  try {
+    const sw = (window.screen && window.screen.availWidth) || 1440;
+    const sh = (window.screen && window.screen.availHeight) || 900;
+    const w = Math.max(520, Math.round(sw * 0.5));
+    const h = Math.max(600, Math.round(sh * 0.92));
+    const left = Math.max(0, sw - w);
+    const win = window.open(url, "_blank", `noopener,noreferrer,popup=yes,width=${w},height=${h},left=${left},top=24`);
+    if (win) return;
+  } catch (_) {}
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 async function shareViaDrive(blob, rawName) {
   if (!blob) return;
-  const saved = triggerDownload(blob, rawName);
+  const { saved, alreadySaved } = downloadOnceIfNeeded(blob, rawName);
   await copyTextQuiet(saved);
   const isVi = document.documentElement.lang === "vi";
   showToast(
-    isVi
-      ? `Đã lưu "${saved}" — chỉ cần kéo thả vào Google Drive vừa mở!`
-      : `Saved "${saved}" — drop it right into the Google Drive tab!`
+    alreadySaved
+      ? (isVi
+          ? `File "${saved}" đã có sẵn trong Downloads (không tải trùng) — kéo thả vào Drive bên cạnh!`
+          : `"${saved}" is already downloaded (no duplicate) — drag it into Drive!`)
+      : (isVi
+          ? `Đã tải "${saved}" — chỉ cần kéo thả vào Google Drive vừa mở!`
+          : `Saved "${saved}" once — drag it right into Google Drive!`)
   );
-  window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener,noreferrer");
+  openSideBySide("https://drive.google.com/drive/my-drive");
 }
 
 function shareViaGmail(blob, rawName, origBytes, newBytes) {
   if (!blob) return;
-  const saved = triggerDownload(blob, rawName);
+  const { saved, alreadySaved } = downloadOnceIfNeeded(blob, rawName);
   const isVi = document.documentElement.lang === "vi";
   const savedPct = origBytes > 0 ? Math.round((1 - newBytes / origBytes) * 100) : 0;
   const su = encodeURIComponent(saved.replace(/\.pdf$/i, ""));
@@ -460,11 +507,15 @@ function shareViaGmail(blob, rawName, origBytes, newBytes) {
       : `Attached PDF: ${saved}\nSize: ${fmtBytes(origBytes)} → ${fmtBytes(newBytes)} (-${savedPct}% via XsPDF)`
   );
   showToast(
-    isVi
-      ? `Đã lưu "${saved}" — bấm biểu tượng kẹp giấy trong Gmail để đính kèm!`
-      : `Saved "${saved}" — click the paperclip icon in Gmail to attach it!`
+    alreadySaved
+      ? (isVi
+          ? `File "${saved}" đã có sẵn trong Downloads (không tải trùng) — bấm kẹp giấy trong Gmail!`
+          : `"${saved}" is already downloaded (no duplicate) — click the paperclip in Gmail!`)
+      : (isVi
+          ? `Đã tải "${saved}" — bấm kẹp giấy trong Gmail để đính kèm!`
+          : `Saved "${saved}" once — click the paperclip in Gmail to attach!`)
   );
-  window.open(`https://mail.google.com/mail/?view=cm&fs=1&su=${su}&body=${body}`, "_blank", "noopener,noreferrer");
+  openSideBySide(`https://mail.google.com/mail/?view=cm&fs=1&su=${su}&body=${body}`);
 }
 
 function setProgress(prefix, pct, text, state = "running") {
@@ -483,10 +534,18 @@ function setProgress(prefix, pct, text, state = "running") {
 }
 
 /* ================= Tabs / Theme / Season / Lang ================= */
-const langSelect = document.getElementById("langSelect");
+const langBtn = document.getElementById("langBtn");
 const savedLang = localStorage.getItem("xspdf_lang") || localStorage.getItem("crisppdf_lang") || "en";
-langSelect.value = savedLang;
-langSelect.addEventListener("change", () => applyLang(langSelect.value));
+if (langBtn) {
+  langBtn.addEventListener("click", () => {
+    const next = document.documentElement.lang === "vi" ? "en" : "vi";
+    applyLang(next);
+  });
+}
+document.getElementById("jumpToOptimizeBtn")?.addEventListener("click", () => {
+  const tab = document.querySelector('.tab[data-tab="optimize"]');
+  if (tab) tab.click();
+});
 
 const seasonSelect = document.getElementById("seasonSelect");
 const savedSeason = localStorage.getItem("crisppdf_season") || "minimal";
@@ -886,6 +945,7 @@ document.getElementById("convDownloadBtn").addEventListener("click", () => {
   const name = ensurePdfName(saveEl.value || document.getElementById("convFilename").value, "Output-XsPDF.pdf");
   saveEl.value = name;
   triggerDownload(convOutputBlob, name);
+  savedBlobKeys.add(makeSavedKey(convOutputBlob, name));
 });
 document.getElementById("convDriveBtn")?.addEventListener("click", () => {
   const name = ensurePdfName(document.getElementById("convSaveName").value, "Output-XsPDF.pdf");
@@ -1052,8 +1112,8 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
         srcDoc.setAuthor("");
         srcDoc.setSubject("");
         srcDoc.setKeywords([]);
-        srcDoc.setCreator("XsPDF v1.2.0");
-        srcDoc.setProducer("XsPDF v1.2.0");
+        srcDoc.setCreator("XsPDF v1.2.2");
+        srcDoc.setProducer("XsPDF v1.2.2");
       }
       setProgress("opt", 75, isVi ? "Đang đóng gói lại luồng đối tượng…" : "Re-packing object streams…", "running");
       const outBytes = await srcDoc.save({ useObjectStreams: true, addDefaultPage: false });
@@ -1067,20 +1127,28 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
       document.getElementById("optDetailNote").textContent =
         `Lossless cleanup complete · ${srcDoc.getPageCount()} pages · 100% vector & pixels untouched${hint}`;
       document.getElementById("optCompareBtn").style.display = "none";
-    } else if (mode === "smart" && !doDeskew && !doFlatten && optimizePdfDirect) {
-      const res = await optimizePdfDirect(
-        rawBuf,
-        {
-          targetDpi: dpi,
-          quality,
-          maxFallbackDim: Math.max(1600, Math.round(dpi * 11)),
-          grayscale: doGray,
-          stripMeta,
-          appLabel: "XsPDF v1.2.0",
-          lang: isVi ? "vi" : "en",
-        },
-        (pct, msg) => setProgress("opt", pct, msg, "running")
-      );
+    } else if (mode === "smart" && !doDeskew && !doFlatten && (optimizePdfTurbo || optimizePdfDirect)) {
+      const optOpts = {
+        targetDpi: dpi,
+        quality,
+        maxFallbackDim: Math.max(1600, Math.round(dpi * 11)),
+        grayscale: doGray,
+        stripMeta,
+        appLabel: "XsPDF v1.2.2",
+        lang: isVi ? "vi" : "en",
+      };
+      const progCb = (pct, msg) => setProgress("opt", pct, msg, "running");
+      let res = null;
+      if (optimizePdfTurbo) {
+        try {
+          res = await optimizePdfTurbo(rawBuf, optOpts, progCb);
+        } catch (_) {
+          res = null;
+        }
+      }
+      if (!res && optimizePdfDirect) {
+        res = await optimizePdfDirect(rawBuf, optOpts, progCb);
+      }
       optOutputBlob = res.blob;
       if (res.compareBeforeBlob) optCompareBefore = URL.createObjectURL(res.compareBeforeBlob);
       if (res.compareAfterBlob) optCompareAfter = URL.createObjectURL(res.compareAfterBlob);
@@ -1102,7 +1170,7 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
       const numPages = pdfDoc.numPages;
       const writer = new PdfStreamWriter({
         title: stripMeta ? "" : optFile.name.replace(/\.pdf$/i, ""),
-        creator: "XsPDF v1.2.0",
+        creator: "XsPDF v1.2.2",
         producer: "XsPDF Offline Engine",
       });
 
@@ -1201,6 +1269,7 @@ document.getElementById("optDownloadBtn").addEventListener("click", () => {
   const name = ensurePdfName(saveEl.value, defaultXsPdfName(optFile.name));
   saveEl.value = name;
   triggerDownload(optOutputBlob, name);
+  savedBlobKeys.add(makeSavedKey(optOutputBlob, name));
 });
 document.getElementById("optDriveBtn")?.addEventListener("click", () => {
   if (!optOutputBlob || !optFile) return;

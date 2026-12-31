@@ -6,14 +6,14 @@
 
   <p>
     <a href="https://github.com/HugoNguyenAn/CrispPDF"><img src="https://img.shields.io/badge/GitHub-XsPDF%20Home-2563eb?style=for-the-badge" alt="GitHub Home" /></a>
-    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><img src="https://img.shields.io/badge/Release-v1.2.1-0891b2?style=for-the-badge" alt="Release v1.2.1" /></a>
+    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><img src="https://img.shields.io/badge/Release-v1.2.2-0891b2?style=for-the-badge" alt="Release v1.2.2" /></a>
     <img src="https://img.shields.io/badge/License-MIT%20(Free%20Forever)-15803d?style=for-the-badge" alt="MIT License" />
     <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-0f766e?style=for-the-badge" alt="100% Offline" />
   </p>
 
   <p>
     <a href="https://github.com/HugoNguyenAn/CrispPDF"><strong>🏠 Repository Home</strong></a> ·
-    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><strong>⬇ Download v1.2.1</strong></a> ·
+    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><strong>⬇ Download v1.2.2</strong></a> ·
     <a href="GUIDE.md"><strong>📖 How to Use (EN)</strong></a> ·
     <a href="GUIDE.vi.md"><strong>📖 HDSD (VI)</strong></a> ·
     <a href="README.vi.md"><strong>Tiếng Việt</strong></a>
@@ -45,7 +45,7 @@
 
 ### 2. Compress, Straighten & Brighten Existing PDFs
 - **Lossless Structural Cleanup** — trims hidden bloat and metadata while keeping **100% original vector text** razor-sharp and searchable.
-- **Smart Crisp Direct *(v1.2.1)*** — compresses embedded images directly in parallel with **exact Image XObject deduplication** (merges repeated logos/banners automatically), **pixel-weighted ETA**, **0ms estimated file size**, **inline `(i)` help popovers** on every setting, and **instant RAM re-run**, keeping **100% vector text, links & bookmarks intact**. On a real 664.6 MB (209p) textbook scan at `200 DPI · 85%`, XsPDF v1.2.0 achieved **153.1 MB (-77%)** — beating desktop PDF24 (`162.1 MB`) by **~9 MB**.
+- **Turbo Smart Crisp Direct *(v1.2.2)*** — zero-copy binary `xref` engine + **multi-core Web Worker pool (up to 12 threads)** compresses a **664.6 MiB PDF down to 153.2 MiB (-77%) in just 15.76s**, with **exact Image XObject deduplication**, **pixel-weighted ETA**, **0ms estimated file size**, **inline `(i)` help popovers**, **instant RAM re-run**, and **automatic `pdf-lib` fallback** for encrypted/compressed-xref PDFs, keeping **100% vector text, links & bookmarks intact**. On a real 664.6 MB (209p) textbook scan at `200 DPI · 85%`, XsPDF v1.2.0 achieved **153.1 MB (-77%)** — beating desktop PDF24 (`162.1 MB`) by **~9 MB**.
 - **Scan Fix (Deskew + Flatten + Compress)** — automatically straightens tilted pages (**Auto-Deskew**) and removes gray shadows, curved-page darkening, and yellow desk lighting (**Flatten & Remove Shadows**).
 - **Large-PDF Friendly** — processes pages one at a time so your browser stays responsive and doesn't hog memory.
 
@@ -82,7 +82,7 @@
 
 Works on **Google Chrome, Microsoft Edge, Brave, Cốc Cốc, and Arc**.
 
-1. **Download** [`XsPDF-v1.2.1.zip`](https://github.com/HugoNguyenAn/CrispPDF/releases/download/v1.2.1/XsPDF-v1.2.1.zip) from the [latest release](https://github.com/HugoNguyenAn/CrispPDF/releases/latest) and **unzip** it to a folder you will keep (for example `Documents\XsPDF`).
+1. **Download** [`XsPDF-v1.2.2.zip`](https://github.com/HugoNguyenAn/CrispPDF/releases/download/v1.2.2/XsPDF-v1.2.2.zip) from the [latest release](https://github.com/HugoNguyenAn/CrispPDF/releases/latest) and **unzip** it to a folder you will keep (for example `Documents\XsPDF`).
 2. Open your browser's extensions page:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`

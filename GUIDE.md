@@ -23,7 +23,7 @@ Welcome! This guide walks you through everything **XsPDF** can do in plain, ever
 
 XsPDF works on **Google Chrome, Microsoft Edge, Brave, Cốc Cốc, and Arc**.
 
-1. Download **`XsPDF-v1.2.1.zip`** from the [Releases page](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
+1. Download **`XsPDF-v1.2.2.zip`** from the [Releases page](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
 2. Right-click the ZIP file and select **Extract All…** (or unzip it) into a folder you will keep — e.g., `Documents\XsPDF`.  
    *(Don't delete this folder after installing, because your browser reads the extension from it.)*
 3. Open your browser and type `chrome://extensions` into the address bar (or `edge://extensions` / `brave://extensions`).
