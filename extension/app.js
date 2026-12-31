@@ -1,4 +1,4 @@
-// XsPDF v1.2.0 — Main Application Controller (100% Offline, MV3 CSP-safe)
+// XsPDF v1.2.1 — Main Application Controller (100% Offline, MV3 CSP-safe)
 import * as pdfjsLib from "./vendor/pdf.min.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
@@ -177,7 +177,197 @@ function applyLang(lang) {
   });
   localStorage.setItem("xspdf_lang", lang);
   updateConvCount();
+  if (typeof closeInfoPopover === "function") closeInfoPopover();
 }
+
+/* ================= Clickable (i) Info Popovers ================= */
+const INFO_TIPS = {
+  en: {
+    convPreset: {
+      title: "Compression preset",
+      body: "Choose how tightly images are packed: Lossless Safe keeps max detail; Smart Crisp (recommended) gives sharp text & small files; Compact shrinks most for email/web; B&W Scan turns photos into clean white-paper documents.",
+    },
+    convPaper: {
+      title: "Paper size",
+      body: "Fit to content wraps each page tightly around the original image dimensions. A4, Letter, or Legal places every item onto a standard printable page size.",
+    },
+    convOrient: {
+      title: "Orientation",
+      body: "Auto picks portrait or landscape per item based on its shape. Force Portrait or Landscape to keep every page in the same orientation.",
+    },
+    convMargin: {
+      title: "Margin",
+      body: "Adds clean white border padding around content on A4/Letter/Legal pages. Pick None for edge-to-edge full-bleed layouts.",
+    },
+    convFilename: {
+      title: "Output name",
+      body: "Default filename for the exported PDF. You can also rename it directly in the result card before downloading or sharing.",
+    },
+    optMode: {
+      title: "Processing mode",
+      body: "Lossless Structural Cleanup tidies PDF objects without touching images or vector text. Smart Crisp Direct (recommended) deduplicates & re-encodes only oversized images while keeping 100% selectable vector text. Scan Fix re-renders pages to straighten & brighten tilted scans.",
+    },
+    optDpi: {
+      title: "Target clarity (DPI)",
+      body: "Sets max image resolution per inch. 120 DPI is smallest for screen reading; 150 DPI is balanced; 200 DPI (best default) looks razor-sharp even zoomed in; 300 DPI is ideal for high-end printing.",
+    },
+    optQuality: {
+      title: "Image Quality (55%–96%)",
+      body: "Controls JPEG compression level for images inside the PDF — NOT vector text (text always stays 100% sharp in Lossless & Smart Crisp modes). 85%–96% looks virtually identical to the original while saving huge space; 70%–84% shrinks more for uploads. At ≥78%, already-compact JPEGs (e.g. covers) are skipped untouched.",
+    },
+    deskew: {
+      title: "Auto-Deskew",
+      body: "Detects the dominant text angle on tilted document photos/scans and rotates them back to level automatically.",
+    },
+    flatten: {
+      title: "Flatten & remove shadows",
+      body: "Evens out uneven gray lighting, camera shadows, and paper creases so backgrounds look clean and bright white.",
+    },
+    gray: {
+      title: "Clean grayscale",
+      body: "Converts images to clean grayscale tones. Great for black-and-white textbooks or text-only scans to cut extra megabytes.",
+    },
+    stripMeta: {
+      title: "Strip hidden metadata",
+      body: "Removes embedded author, software, creator, and edit-history tags for cleaner privacy before sharing.",
+    },
+    estimate: {
+      title: "Estimated output size",
+      body: "Instant 0ms conservative estimate based on your file size, DPI, and quality settings. Actual compressed size is often even smaller after exact duplicate-image merging.",
+    },
+    quickShare: {
+      title: "Save & Share (100% offline)",
+      body: "XsPDF never uploads files anywhere. Clicking Google Drive or Gmail saves the PDF locally to your computer first, then opens Drive/Gmail ready for you to drop or attach.",
+    },
+  },
+  vi: {
+    convPreset: {
+      title: "Chế độ nén",
+      body: "Chọn mức nén ảnh: Gốc an toàn giữ độ nét tối đa; Nét & Nhẹ (khuyên dùng) cân bằng chữ nét và file gọn; Siêu nhẹ tối ưu gửi email/web; Scan Trắng Đen làm sạch nền giấy như máy scan.",
+    },
+    convPaper: {
+      title: "Khổ giấy",
+      body: "Vừa nội dung sẽ tự ôm sát kích thước từng ảnh gốc. A4, Letter hoặc Legal sẽ đặt nội dung lên khổ giấy chuẩn để dễ in ấn.",
+    },
+    convOrient: {
+      title: "Chiều giấy",
+      body: "Tự động sẽ chọn Dọc hoặc Ngang theo từng trang ảnh. Chọn Dọc hoặc Ngang nếu sếp muốn toàn bộ file đồng nhất một chiều.",
+    },
+    convMargin: {
+      title: "Lề trang",
+      body: "Tạo khoảng viền trắng xung quanh nội dung trên khổ A4/Letter/Legal. Chọn Không lề nếu muốn tràn sát mép.",
+    },
+    convFilename: {
+      title: "Tên file xuất",
+      body: "Tên mặc định khi lưu PDF. Sếp vẫn có thể sửa lại trực tiếp ở khung kết quả trước khi tải hoặc chia sẻ.",
+    },
+    optMode: {
+      title: "Cách xử lý",
+      body: "Lossless gọn cấu trúc chỉ dọn rác bên trong PDF, không đụng ảnh hay chữ. Nén nét thông minh (khuyên dùng) gộp ảnh trùng & nén ảnh nặng nhưng giữ 100% chữ vector bôi đen được. Sửa bản scan sẽ dựng lại trang để cân thẳng & làm sáng nền.",
+    },
+    optDpi: {
+      title: "Độ nét (DPI)",
+      body: "Giới hạn độ phân giải ảnh trong trang: 120 DPI nhỏ nhất để xem màn hình; 150 DPI cân bằng; 200 DPI (mặc định tối ưu) rất nét kể cả khi zoom; 300 DPI dành cho in ấn chất lượng cao.",
+    },
+    optQuality: {
+      title: "Chất lượng ảnh (55%–96%)",
+      body: "Điều chỉnh mức nén JPEG của các hình ảnh bên trong PDF — KHÔNG làm mờ chữ vector (chữ vẫn nét 100% ở chế độ Lossless & Nén nét thông minh). Mức 85%–96% mắt thường gần như không phân biệt được với bản gốc nhưng nhẹ hơn rất nhiều; mức 70%–84% giảm mạnh hơn để gửi web/email. Từ 78% trở lên, ảnh đã nén sẵn (như trang bìa) sẽ được giữ nguyên.",
+    },
+    deskew: {
+      title: "Tự cân thẳng (Deskew)",
+      body: "Tự phát hiện góc nghiêng của trang chụp/scan tài liệu và xoay thẳng lại cho ngay ngắn.",
+    },
+    flatten: {
+      title: "Làm phẳng & khử bóng xám",
+      body: "Cân bằng ánh sáng lệch, khử bóng râm điện thoại và nếp gấp để nền giấy trắng sạch rõ chữ.",
+    },
+    gray: {
+      title: "Chuyển xám sạch",
+      body: "Chuyển hình ảnh sang tông xám sạch, giúp giảm thêm dung lượng rất tốt cho sách/tài liệu scan chỉ có chữ.",
+    },
+    stripMeta: {
+      title: "Xóa metadata ẩn",
+      body: "Gỡ bỏ thông tin tác giả, phần mềm tạo file và dấu vết chỉnh sửa ẩn bên trong PDF để đảm bảo riêng tư khi chia sẻ.",
+    },
+    estimate: {
+      title: "Dung lượng ước tính",
+      body: "Số ước tính an toàn tức thì (0ms) dựa trên dung lượng gốc, DPI và mức Quality. Kết quả thực tế thường còn nhỏ hơn nữa sau khi gộp các ảnh trùng lặp.",
+    },
+    quickShare: {
+      title: "Lưu & Chia sẻ (100% offline)",
+      body: "XsPDF không upload file lên máy chủ nào. Khi bấm Google Drive hoặc Gmail, file PDF sẽ được tải về máy trước rồi mở sẵn Drive/Gmail để sếp kéo thả hoặc đính kèm.",
+    },
+  },
+};
+
+let activeInfoBtn = null;
+function closeInfoPopover() {
+  const pop = document.getElementById("infoPopover");
+  if (!pop) return;
+  pop.hidden = true;
+  if (activeInfoBtn) {
+    activeInfoBtn.setAttribute("aria-expanded", "false");
+    activeInfoBtn.classList.remove("open");
+    activeInfoBtn = null;
+  }
+}
+
+function openInfoPopover(btn) {
+  const pop = document.getElementById("infoPopover");
+  const titleEl = document.getElementById("infoPopoverTitle");
+  const bodyEl = document.getElementById("infoPopoverBody");
+  if (!pop || !titleEl || !bodyEl) return;
+
+  if (activeInfoBtn === btn && !pop.hidden) {
+    closeInfoPopover();
+    return;
+  }
+  closeInfoPopover();
+
+  const key = btn.getAttribute("data-info");
+  const lang = document.documentElement.lang === "vi" ? "vi" : "en";
+  const tip = (INFO_TIPS[lang] && INFO_TIPS[lang][key]) || (INFO_TIPS.en && INFO_TIPS.en[key]);
+  if (!tip) return;
+
+  titleEl.textContent = tip.title;
+  bodyEl.textContent = tip.body;
+  pop.hidden = false;
+  btn.setAttribute("aria-expanded", "true");
+  btn.classList.add("open");
+  activeInfoBtn = btn;
+
+  const rect = btn.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  const pad = 10;
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
+  let top = rect.bottom + 8;
+  if (top + popRect.height + pad > window.innerHeight) {
+    top = Math.max(pad, rect.top - popRect.height - 8);
+  }
+  pop.style.left = `${Math.round(left)}px`;
+  pop.style.top = `${Math.round(top)}px`;
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".info-btn");
+  if (btn) {
+    e.preventDefault();
+    e.stopPropagation();
+    openInfoPopover(btn);
+    return;
+  }
+  const pop = document.getElementById("infoPopover");
+  if (pop && !pop.hidden && !pop.contains(e.target)) {
+    closeInfoPopover();
+  }
+});
+document.getElementById("infoPopoverClose")?.addEventListener("click", closeInfoPopover);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeInfoPopover();
+});
+window.addEventListener("resize", closeInfoPopover);
+window.addEventListener("scroll", closeInfoPopover, true);
 
 function fmtBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";

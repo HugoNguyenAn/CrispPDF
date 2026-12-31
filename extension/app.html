@@ -12,7 +12,7 @@
       <div class="brand">
         <img src="icons/icon48.png" alt="XsPDF" />
         <div>
-          <h1>XsPDF <span class="ver-pill">v1.2.0</span></h1>
+          <h1>XsPDF <span class="ver-pill">v1.2.1</span></h1>
           <small data-i18n="tagline">Convert anything to crisp PDF, compress large files, deskew &amp; flatten — 100% offline</small>
         </div>
       </div>
@@ -88,7 +88,10 @@
         <h2 data-i18n="exportSettings">Export &amp; Compression</h2>
 
         <div class="field">
-          <label data-i18n="qualityPreset">Compression preset</label>
+          <div class="label-with-info">
+            <label data-i18n="qualityPreset">Compression preset</label>
+            <button type="button" class="info-btn" data-info="convPreset" aria-label="Info" aria-expanded="false">i</button>
+          </div>
           <div class="preset-grid" id="convPresets">
             <button type="button" class="preset" data-preset="lossless">
               <strong data-i18n="pLossless">Lossless Safe</strong>
@@ -111,7 +114,10 @@
 
         <div class="grid-2">
           <div class="field">
-            <label for="convPaper" data-i18n="paperSize">Paper size</label>
+            <div class="label-with-info">
+              <label for="convPaper" data-i18n="paperSize">Paper size</label>
+              <button type="button" class="info-btn" data-info="convPaper" aria-label="Info" aria-expanded="false">i</button>
+            </div>
             <select id="convPaper">
               <option value="fit" data-i18n="fitImage">Fit to content</option>
               <option value="a4" selected>A4</option>
@@ -120,7 +126,10 @@
             </select>
           </div>
           <div class="field">
-            <label for="convOrient" data-i18n="orientation">Orientation</label>
+            <div class="label-with-info">
+              <label for="convOrient" data-i18n="orientation">Orientation</label>
+              <button type="button" class="info-btn" data-info="convOrient" aria-label="Info" aria-expanded="false">i</button>
+            </div>
             <select id="convOrient">
               <option value="auto" data-i18n="orientAuto">Auto</option>
               <option value="portrait" data-i18n="orientPortrait">Portrait</option>
@@ -131,7 +140,10 @@
 
         <div class="grid-2">
           <div class="field">
-            <label for="convMargin" data-i18n="margin">Margin</label>
+            <div class="label-with-info">
+              <label for="convMargin" data-i18n="margin">Margin</label>
+              <button type="button" class="info-btn" data-info="convMargin" aria-label="Info" aria-expanded="false">i</button>
+            </div>
             <select id="convMargin">
               <option value="0" data-i18n="marginNone">None</option>
               <option value="18" selected data-i18n="marginSmall">Small</option>
@@ -139,14 +151,17 @@
             </select>
           </div>
           <div class="field">
-            <label for="convFilename" data-i18n="outputName">Output name</label>
+            <div class="label-with-info">
+              <label for="convFilename" data-i18n="outputName">Output name</label>
+              <button type="button" class="info-btn" data-info="convFilename" aria-label="Info" aria-expanded="false">i</button>
+            </div>
             <input type="text" id="convFilename" value="Output-XsPDF.pdf" />
           </div>
         </div>
 
         <label class="toggle-row">
           <span>
-            <span data-i18n="optDeskewTitle">Auto-Deskew scans</span>
+            <span class="title-with-info"><span data-i18n="optDeskewTitle">Auto-Deskew scans</span><button type="button" class="info-btn" data-info="deskew" aria-label="Info" aria-expanded="false">i</button></span>
             <small data-i18n="optDeskewSub">Straighten tilted document photos</small>
           </span>
           <input type="checkbox" id="convDeskew" />
@@ -154,7 +169,7 @@
 
         <label class="toggle-row">
           <span>
-            <span data-i18n="optFlattenTitle">Flatten &amp; remove shadows</span>
+            <span class="title-with-info"><span data-i18n="optFlattenTitle">Flatten &amp; remove shadows</span><button type="button" class="info-btn" data-info="flatten" aria-label="Info" aria-expanded="false">i</button></span>
             <small data-i18n="optFlattenSub">Whiten uneven gray paper lighting</small>
           </span>
           <input type="checkbox" id="convFlatten" />
@@ -212,6 +227,7 @@
             </div>
             <div class="est-bar" id="optEstBar" style="display:none;">
               <span class="est-badge" data-i18n="estLabel">Est. output</span>
+              <button type="button" class="info-btn" data-info="estimate" aria-label="Info" aria-expanded="false">i</button>
               <strong id="optEstSize">~—</strong>
               <span class="est-saved" id="optEstSaved"></span>
               <span class="est-cached" id="optCachedTag" style="display:none;" data-i18n="cachedTag">· Instant re-run ready</span>
@@ -255,7 +271,7 @@
         <div class="card quick-card">
           <div class="quick-card-row">
             <div class="quick-col">
-              <div class="quick-label" data-i18n="quickShareLabel">Save &amp; Share</div>
+              <div class="quick-label title-with-info"><span data-i18n="quickShareLabel">Save &amp; Share</span><button type="button" class="info-btn" data-info="quickShare" aria-label="Info" aria-expanded="false">i</button></div>
               <div class="quick-group">
                 <button class="btn-cloud" id="optDriveBtn" type="button" disabled title="Save file and open Google Drive">
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#0F9D58" d="M7.7 3.5L2 13.4l3.1 5.3L10.8 8.8z"/><path fill="#4285F4" d="M10.8 8.8l5.7 9.9H22L16.3 8.8z"/><path fill="#F4B400" d="M16.3 8.8H7.7L10.8 3.5h5.5z"/><path fill="#4285F4" d="M8.2 14l-3.1 4.7h11.4L19.6 14z" opacity=".92"/></svg>
@@ -288,7 +304,10 @@
         <h2 data-i18n="optSettings">Optimization Mode</h2>
 
         <div class="field">
-          <label data-i18n="engineMode">Processing mode</label>
+          <div class="label-with-info">
+            <label data-i18n="engineMode">Processing mode</label>
+            <button type="button" class="info-btn" data-info="optMode" aria-label="Info" aria-expanded="false">i</button>
+          </div>
           <select id="optMode">
             <option value="lossless" data-i18n="modeLossless">Lossless Structural Cleanup (100% vector text)</option>
             <option value="smart" selected data-i18n="modeSmart">Smart Crisp Direct (Fast, keeps vector text + smaller file)</option>
@@ -298,7 +317,10 @@
 
         <div class="grid-2" id="optDpiRow">
           <div class="field">
-            <label for="optDpi" data-i18n="targetDpi">Target clarity (DPI)</label>
+            <div class="label-with-info">
+              <label for="optDpi" data-i18n="targetDpi">Target clarity (DPI)</label>
+              <button type="button" class="info-btn" data-info="optDpi" aria-label="Info" aria-expanded="false">i</button>
+            </div>
             <select id="optDpi">
               <option value="120">120 DPI (Compact)</option>
               <option value="150">150 DPI (Balanced)</option>
@@ -307,14 +329,17 @@
             </select>
           </div>
           <div class="field">
-            <label for="optQuality"><span data-i18n="qualityLabel">Quality</span>: <b id="optQualVal">85%</b></label>
+            <div class="label-with-info">
+              <label for="optQuality"><span data-i18n="qualityLabel">Quality</span>: <b id="optQualVal">85%</b></label>
+              <button type="button" class="info-btn" data-info="optQuality" aria-label="Info" aria-expanded="false">i</button>
+            </div>
             <input type="range" id="optQuality" min="55" max="96" value="85" />
           </div>
         </div>
 
         <label class="toggle-row">
           <span>
-            <span data-i18n="optDeskewTitle">Auto-Deskew pages</span>
+            <span class="title-with-info"><span data-i18n="optDeskewTitle">Auto-Deskew pages</span><button type="button" class="info-btn" data-info="deskew" aria-label="Info" aria-expanded="false">i</button></span>
             <small data-i18n="optDeskewSub">Detects &amp; straightens tilted scans</small>
           </span>
           <input type="checkbox" id="optDeskew" />
@@ -322,7 +347,7 @@
 
         <label class="toggle-row">
           <span>
-            <span data-i18n="optFlattenTitle">Flatten &amp; remove shadows</span>
+            <span class="title-with-info"><span data-i18n="optFlattenTitle">Flatten &amp; remove shadows</span><button type="button" class="info-btn" data-info="flatten" aria-label="Info" aria-expanded="false">i</button></span>
             <small data-i18n="optFlattenSub">Turns gray/uneven lighting crisp white</small>
           </span>
           <input type="checkbox" id="optFlatten" />
@@ -330,7 +355,7 @@
 
         <label class="toggle-row">
           <span>
-            <span data-i18n="optGrayTitle">Clean grayscale (documents)</span>
+            <span class="title-with-info"><span data-i18n="optGrayTitle">Clean grayscale (documents)</span><button type="button" class="info-btn" data-info="gray" aria-label="Info" aria-expanded="false">i</button></span>
             <small data-i18n="optGraySub">Extra savings for text-only scans</small>
           </span>
           <input type="checkbox" id="optGray" />
@@ -338,14 +363,14 @@
 
         <label class="toggle-row">
           <span>
-            <span data-i18n="optStripMetaTitle">Strip hidden metadata</span>
+            <span class="title-with-info"><span data-i18n="optStripMetaTitle">Strip hidden metadata</span><button type="button" class="info-btn" data-info="stripMeta" aria-label="Info" aria-expanded="false">i</button></span>
             <small data-i18n="optStripMetaSub">Removes author/software/edit traces</small>
           </span>
           <input type="checkbox" id="optStripMeta" checked />
         </label>
 
         <div class="est-inline" id="optEstInline" style="display:none;">
-          <span data-i18n="estInlineLabel">Estimated size</span>
+          <span class="title-with-info"><span data-i18n="estInlineLabel">Estimated size</span><button type="button" class="info-btn" data-info="estimate" aria-label="Info" aria-expanded="false">i</button></span>
           <b id="optEstInlineVal">~—</b>
         </div>
         <button class="btn-primary" id="optRunBtn" type="button" disabled data-i18n="optimizePdfBtn">Optimize PDF Locally</button>
@@ -353,7 +378,7 @@
     </section>
 
     <footer class="app-foot">
-      <span>XsPDF v1.2.0 · Free Forever · MIT Open Source · Zero Tracking</span>
+      <span>XsPDF v1.2.1 · Free Forever · MIT Open Source · Zero Tracking</span>
       <span class="app-foot-links">
         <a href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer" data-i18n="starCta">Star on GitHub</a>
         <span>·</span>
@@ -414,6 +439,14 @@
         </a>
       </div>
     </div>
+  </div>
+
+  <div class="info-popover" id="infoPopover" role="dialog" aria-live="polite" hidden>
+    <div class="info-popover-head">
+      <strong id="infoPopoverTitle"></strong>
+      <button type="button" class="info-popover-close" id="infoPopoverClose" aria-label="Close">×</button>
+    </div>
+    <p id="infoPopoverBody"></p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

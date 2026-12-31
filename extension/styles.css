@@ -617,6 +617,85 @@ body {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Clickable (i) Info Buttons & Floating Popover */
+.label-with-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.label-with-info label { margin: 0; }
+.title-with-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.info-btn {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--muted) 55%, transparent);
+  background: transparent;
+  color: var(--muted);
+  font: italic 700 11px/1 Georgia, "Times New Roman", serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: border-color .15s ease, color .15s ease, background .15s ease, transform .12s ease;
+}
+.info-btn:hover,
+.info-btn:focus-visible,
+.info-btn.open {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+  outline: none;
+  transform: scale(1.06);
+}
+.info-popover {
+  position: fixed;
+  z-index: 10060;
+  width: min(300px, calc(100vw - 20px));
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.24);
+  animation: infoPop .14s ease-out;
+}
+.info-popover[hidden] { display: none; }
+@keyframes infoPop {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.info-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.info-popover-head strong { font-size: 12.5px; color: var(--text); }
+.info-popover-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.info-popover-close:hover { color: var(--text); }
+.info-popover p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--text-2);
+}
+
 /* Instant Estimated Size Bar & Quick Re-run */
 .est-bar {
   margin-top: 8px;

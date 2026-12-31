@@ -23,7 +23,7 @@ Chào mừng bạn đến với **XsPDF** — công cụ PDF miễn phí mãi m�
 
 XsPDF chạy tốt trên **Google Chrome, Microsoft Edge, Brave, Cốc Cốc và Arc**.
 
-1. Tải file **`XsPDF-v1.2.0.zip`** tại [trang Releases mới nhất](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
+1. Tải file **`XsPDF-v1.2.1.zip`** tại [trang Releases mới nhất](https://github.com/HugoNguyenAn/CrispPDF/releases/latest).
 2. Nhấp chuột phải → **Extract All… (Giải nén)** vào một thư mục cố định (ví dụ `Documents\XsPDF`).  
    *(Lưu ý: đừng xóa thư mục này sau khi cài vì trình duyệt sẽ đọc tiện ích trực tiếp từ đây.)*
 3. Mở trang quản lý tiện ích:
