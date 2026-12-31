@@ -12,12 +12,18 @@
       <div class="brand">
         <img src="icons/icon48.png" alt="XsPDF" />
         <div>
-          <h1>XsPDF <span class="ver-pill">v1.1.0</span></h1>
+          <h1>XsPDF <span class="ver-pill">v1.2.0</span></h1>
           <small data-i18n="tagline">Convert anything to crisp PDF, compress large files, deskew &amp; flatten — 100% offline</small>
         </div>
       </div>
       <div class="controls">
         <span class="offline-badge" data-i18n="offlineBadge">Zero Uploads · Local Only</span>
+        <a class="chip-link star-chip" href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer" title="Star XsPDF on GitHub">
+          <span>★</span><span data-i18n="starShort">Star</span>
+        </a>
+        <button class="chip-btn donate-chip" id="openDonateBtn" type="button">
+          <span>☕</span><span data-i18n="donateShort">Donate</span>
+        </button>
         <select class="chip-select" id="langSelect" aria-label="Language">
           <option value="en">EN</option>
           <option value="vi">VI</option>
@@ -54,6 +60,28 @@
           </div>
         </div>
         <div class="queue-list" id="convQueue"></div>
+
+        <!-- Quick Share & Support strip -->
+        <div class="quick-strip" id="convQuickStrip">
+          <div class="quick-group">
+            <button class="btn-cloud" id="convDriveBtn" type="button" disabled title="Save file and open Google Drive">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#0F9D58" d="M7.7 3.5L2 13.4l3.1 5.3L10.8 8.8z"/><path fill="#4285F4" d="M10.8 8.8l5.7 9.9H22L16.3 8.8z"/><path fill="#F4B400" d="M16.3 8.8H7.7L10.8 3.5h5.5z"/><path fill="#4285F4" d="M8.2 14l-3.1 4.7h11.4L19.6 14z" opacity=".92"/></svg>
+              <span data-i18n="saveDrive">Save to Google Drive</span>
+            </button>
+            <button class="btn-cloud" id="convGmailBtn" type="button" disabled title="Save file and compose Gmail">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 3.2L12 13 4 8.2V7l8 4.8L20 7v1.2z"/></svg>
+              <span data-i18n="sendGmail">Send via Gmail</span>
+            </button>
+          </div>
+          <div class="quick-group support-links">
+            <a class="btn-support star-btn" href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer">
+              <span>★</span> <span data-i18n="starCta">Star on GitHub</span>
+            </a>
+            <button class="btn-support donate-btn" type="button" data-open-donate="true">
+              <span>☕</span> <span data-i18n="donateCta">Support / Donate</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <aside class="card">
@@ -112,7 +140,7 @@
           </div>
           <div class="field">
             <label for="convFilename" data-i18n="outputName">Output name</label>
-            <input type="text" id="convFilename" value="XsPDF-Output.pdf" />
+            <input type="text" id="convFilename" value="Output-XsPDF.pdf" />
           </div>
         </div>
 
@@ -146,9 +174,13 @@
 
         <div class="result-card" id="convResult">
           <div class="stats-row">
-            <div class="stat"><b id="convOrigSize">—</b><span data-i18n="origSize">Original</span></div>
+            <div class="stat"><b class="orig-strike" id="convOrigSize">—</b><span data-i18n="origSize">Original</span></div>
             <div class="stat"><b id="convNewSize">—</b><span data-i18n="newSize">Compressed</span></div>
             <div class="stat"><b id="convSaved">—</b><span data-i18n="savedPct">Saved</span></div>
+          </div>
+          <div class="save-name-row">
+            <label for="convSaveName" data-i18n="saveAsLabel">File name</label>
+            <input type="text" id="convSaveName" value="Output-XsPDF.pdf" spellcheck="false" />
           </div>
           <div class="res-actions">
             <button class="btn-primary" id="convDownloadBtn" type="button" style="margin-top:0" data-i18n="downloadPdf">Download PDF</button>
@@ -160,49 +192,94 @@
 
     <!-- TAB 2: COMPRESS / DESKEW / FLATTEN EXISTING PDF -->
     <section class="panel" id="panel-optimize">
-      <div class="card">
-        <div class="dropzone" id="optDrop">
-          <div class="dz-icon">🗜️</div>
-          <div class="dz-title" data-i18n="optDropTitle">Drop an existing PDF to compress, deskew &amp; flatten</div>
-          <div class="dz-sub" data-i18n="optDropSub">Lossless cleanup preserves 100% vector text. Scan mode streams page-by-page to save memory.</div>
-          <input type="file" id="optFileInput" accept=".pdf,application/pdf" />
-        </div>
-
-        <div id="optFileInfo" style="margin-top:14px;display:none;">
-          <div class="q-item">
-            <div class="q-thumb">📕</div>
-            <div class="q-meta">
-              <div class="q-name" id="optFileName">—</div>
-              <div class="q-info" id="optFileMeta">—</div>
-            </div>
-            <button class="ico-btn del" id="optRemoveBtn" type="button" title="Remove">✕</button>
+      <div class="left-col">
+        <div class="card">
+          <div class="dropzone" id="optDrop">
+            <div class="dz-icon">🗜️</div>
+            <div class="dz-title" data-i18n="optDropTitle">Drop an existing PDF to compress, deskew &amp; flatten</div>
+            <div class="dz-sub" data-i18n="optDropSub">Lossless cleanup preserves 100% vector text. Scan mode streams page-by-page to save memory.</div>
+            <input type="file" id="optFileInput" accept=".pdf,application/pdf" />
           </div>
-        </div>
 
-        <div class="notice" id="optLargeNotice" style="display:none;margin-top:12px;" data-i18n="largePdfNote">
-          Large PDF detected. Smart page-by-page streaming will keep memory usage bounded while processing.
-        </div>
-
-        <div class="progress-box" id="optProgress">
-          <div class="bar-label"><span id="optProgText">Preparing…</span><span id="optProgPct">0%</span></div>
-          <div class="bar-wrap" id="optBarWrap" data-state="idle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="bar" id="optBar">
-              <div class="pf-stack"></div>
-              <div class="pf-riffle"><div class="pf-leaf pf-l1"></div><div class="pf-leaf pf-l2"></div><div class="pf-leaf pf-l3"></div></div>
+          <div id="optFileInfo" style="margin-top:14px;display:none;">
+            <div class="q-item">
+              <div class="q-thumb">📕</div>
+              <div class="q-meta">
+                <div class="q-name" id="optFileName">—</div>
+                <div class="q-info" id="optFileMeta">—</div>
+              </div>
+              <button class="ico-btn del" id="optRemoveBtn" type="button" title="Remove">✕</button>
+            </div>
+            <div class="est-bar" id="optEstBar" style="display:none;">
+              <span class="est-badge" data-i18n="estLabel">Est. output</span>
+              <strong id="optEstSize">~—</strong>
+              <span class="est-saved" id="optEstSaved"></span>
+              <span class="est-cached" id="optCachedTag" style="display:none;" data-i18n="cachedTag">· Instant re-run ready</span>
             </div>
           </div>
+
+          <div class="notice" id="optLargeNotice" style="display:none;margin-top:12px;" data-i18n="largePdfNote">
+            Large PDF detected. Smart page-by-page streaming will keep memory usage bounded while processing.
+          </div>
+
+          <div class="progress-box" id="optProgress">
+            <div class="bar-label"><span id="optProgText">Preparing…</span><span id="optProgPct">0%</span></div>
+            <div class="bar-wrap" id="optBarWrap" data-state="idle" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="bar" id="optBar">
+                <div class="pf-stack"></div>
+                <div class="pf-riffle"><div class="pf-leaf pf-l1"></div><div class="pf-leaf pf-l2"></div><div class="pf-leaf pf-l3"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-card" id="optResult">
+            <div class="stats-row">
+              <div class="stat"><b class="orig-strike" id="optOrigSize">—</b><span data-i18n="origSize">Original</span></div>
+              <div class="stat"><b id="optNewSize">—</b><span data-i18n="newSize">Compressed</span></div>
+              <div class="stat"><b id="optSaved">—</b><span data-i18n="savedPct">Saved</span></div>
+            </div>
+            <div id="optDetailNote" class="detail-note"></div>
+            <div class="save-name-row">
+              <label for="optSaveName" data-i18n="saveAsLabel">File name</label>
+              <input type="text" id="optSaveName" value="compressed-XsPDF.pdf" spellcheck="false" />
+            </div>
+            <div class="res-actions">
+              <button class="btn-primary" id="optDownloadBtn" type="button" style="margin-top:0" data-i18n="downloadPdf">Download PDF</button>
+              <button class="btn-ghost" id="optCompareBtn" type="button" data-i18n="compareQuality">Compare Quality</button>
+              <button class="btn-ghost rerun-btn" id="optRerunBtn" type="button" data-i18n="rerunQuick" title="Re-apply settings immediately without reloading file">↻ Re-run</button>
+            </div>
+          </div>
         </div>
 
-        <div class="result-card" id="optResult">
-          <div class="stats-row">
-            <div class="stat"><b id="optOrigSize">—</b><span data-i18n="origSize">Original</span></div>
-            <div class="stat"><b id="optNewSize">—</b><span data-i18n="newSize">Compressed</span></div>
-            <div class="stat"><b id="optSaved">—</b><span data-i18n="savedPct">Saved</span></div>
-          </div>
-          <div id="optDetailNote" style="font-size:12px;color:var(--text-2);margin-bottom:10px;text-align:center;"></div>
-          <div class="res-actions">
-            <button class="btn-primary" id="optDownloadBtn" type="button" style="margin-top:0" data-i18n="downloadPdf">Download PDF</button>
-            <button class="btn-ghost" id="optCompareBtn" type="button" data-i18n="compareQuality">Compare Quality</button>
+        <!-- Quick Share & Support Card filling left-column space cleanly -->
+        <div class="card quick-card">
+          <div class="quick-card-row">
+            <div class="quick-col">
+              <div class="quick-label" data-i18n="quickShareLabel">Save &amp; Share</div>
+              <div class="quick-group">
+                <button class="btn-cloud" id="optDriveBtn" type="button" disabled title="Save file and open Google Drive">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#0F9D58" d="M7.7 3.5L2 13.4l3.1 5.3L10.8 8.8z"/><path fill="#4285F4" d="M10.8 8.8l5.7 9.9H22L16.3 8.8z"/><path fill="#F4B400" d="M16.3 8.8H7.7L10.8 3.5h5.5z"/><path fill="#4285F4" d="M8.2 14l-3.1 4.7h11.4L19.6 14z" opacity=".92"/></svg>
+                  <span data-i18n="saveDrive">Save to Google Drive</span>
+                </button>
+                <button class="btn-cloud" id="optGmailBtn" type="button" disabled title="Save file and compose Gmail">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 3.2L12 13 4 8.2V7l8 4.8L20 7v1.2z"/></svg>
+                  <span data-i18n="sendGmail">Send via Gmail</span>
+                </button>
+              </div>
+              <small class="quick-hint" data-i18n="quickShareHint">100% offline — saves the PDF locally &amp; opens Drive/Gmail ready to drop or attach.</small>
+            </div>
+            <div class="quick-col support-col">
+              <div class="quick-label" data-i18n="supportLabel">Free Forever · MIT</div>
+              <div class="quick-group support-links">
+                <a class="btn-support star-btn" href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer">
+                  <span>★</span> <span data-i18n="starCta">Star on GitHub</span>
+                </a>
+                <button class="btn-support donate-btn" type="button" data-open-donate="true">
+                  <span>☕</span> <span data-i18n="donateCta">Donate</span>
+                </button>
+              </div>
+              <small class="quick-hint" data-i18n="starHint">Saved you MBs? A quick ★ helps others find XsPDF.</small>
+            </div>
           </div>
         </div>
       </div>
@@ -230,8 +307,8 @@
             </select>
           </div>
           <div class="field">
-            <label for="optQuality"><span data-i18n="qualityLabel">Quality</span>: <b id="optQualVal">82%</b></label>
-            <input type="range" id="optQuality" min="55" max="96" value="82" />
+            <label for="optQuality"><span data-i18n="qualityLabel">Quality</span>: <b id="optQualVal">85%</b></label>
+            <input type="range" id="optQuality" min="55" max="96" value="85" />
           </div>
         </div>
 
@@ -267,9 +344,22 @@
           <input type="checkbox" id="optStripMeta" checked />
         </label>
 
+        <div class="est-inline" id="optEstInline" style="display:none;">
+          <span data-i18n="estInlineLabel">Estimated size</span>
+          <b id="optEstInlineVal">~—</b>
+        </div>
         <button class="btn-primary" id="optRunBtn" type="button" disabled data-i18n="optimizePdfBtn">Optimize PDF Locally</button>
       </aside>
     </section>
+
+    <footer class="app-foot">
+      <span>XsPDF v1.2.0 · Free Forever · MIT Open Source · Zero Tracking</span>
+      <span class="app-foot-links">
+        <a href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer" data-i18n="starCta">Star on GitHub</a>
+        <span>·</span>
+        <button class="link-btn" type="button" data-open-donate="true" data-i18n="donateFooter">☕ Buy me a coffee / Cake QR</button>
+      </span>
+    </footer>
   </div>
 
   <!-- Before / After Compare Modal -->
@@ -295,6 +385,38 @@
       </div>
     </div>
   </div>
+
+  <!-- Donate Modal (Ko-fi + Cake QR) -->
+  <div class="modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal donate-modal">
+      <div class="modal-head">
+        <h3 id="donateTitle" data-i18n="donateTitle">☕ Support XsPDF</h3>
+        <button class="btn-ghost" id="donateClose" type="button">✕ Close</button>
+      </div>
+      <p class="donate-sub" data-i18n="donateSub">XsPDF is free forever with zero ads or tracking. If it saved you time or megabytes, you can buy me a coffee or give the repo a star!</p>
+      <div class="donate-grid">
+        <a class="donate-box kofi-box" href="https://ko-fi.com/hugonguyenan" target="_blank" rel="noopener noreferrer">
+          <div class="kofi-icon" aria-hidden="true">☕</div>
+          <strong>Ko-fi</strong>
+          <span>ko-fi.com/hugonguyenan</span>
+        </a>
+        <div class="donate-box cake-box">
+          <div class="qr-frame">
+            <img src="assets/cake-qr.jpg" alt="Cake by VPBank QR Code" />
+          </div>
+          <strong>Cake QR (VN)</strong>
+          <span data-i18n="cakeScanHint">Scan with banking app</span>
+        </div>
+      </div>
+      <div class="donate-foot-row">
+        <a class="btn-support star-btn" href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer">
+          <span>★</span> <span data-i18n="starCta">Star on GitHub</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="pdf_stream_writer.js"></script>

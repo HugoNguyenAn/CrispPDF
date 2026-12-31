@@ -6,14 +6,14 @@
 
   <p>
     <a href="https://github.com/HugoNguyenAn/CrispPDF"><img src="https://img.shields.io/badge/GitHub-Trang%20chủ%20XsPDF-2563eb?style=for-the-badge" alt="Trang chủ GitHub" /></a>
-    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><img src="https://img.shields.io/badge/Bản%20mới-v1.1.0-0891b2?style=for-the-badge" alt="Release v1.1.0" /></a>
+    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><img src="https://img.shields.io/badge/Bản%20mới-v1.2.0-0891b2?style=for-the-badge" alt="Release v1.2.0" /></a>
     <img src="https://img.shields.io/badge/Giấy%20phép-MIT%20(Miễn%20phí%20mãi%20mãi)-15803d?style=for-the-badge" alt="MIT License" />
     <img src="https://img.shields.io/badge/Riêng%20tư-100%25%20Offline-0f766e?style=for-the-badge" alt="100% Offline" />
   </p>
 
   <p>
     <a href="https://github.com/HugoNguyenAn/CrispPDF"><strong>🏠 Trang chủ GitHub</strong></a> ·
-    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><strong>⬇ Tải bản v1.1.0</strong></a> ·
+    <a href="https://github.com/HugoNguyenAn/CrispPDF/releases/latest"><strong>⬇ Tải bản v1.2.0</strong></a> ·
     <a href="GUIDE.vi.md"><strong>📖 HDSD Chi Tiết (VI)</strong></a> ·
     <a href="GUIDE.md"><strong>📖 Guide (EN)</strong></a> ·
     <a href="README.md"><strong>English</strong></a>
@@ -45,7 +45,7 @@
 
 ### 2. Nén, tự cân thẳng & làm phẳng PDF có sẵn
 - **Lossless gọn cấu trúc** — dọn rác và metadata ẩn nhưng **giữ nguyên 100% chữ vector** bôi đen/tìm kiếm được.
-- **Nén nét thông minh trực tiếp *(mới ở v1.1.0)*** — nén song song trực tiếp từng ảnh nhúng bên trong PDF, **giữ nguyên 100% chữ vector, liên kết & dấu trang**, giúp giảm **40–65%** dung lượng chỉ trong vài giây.
+- **Nén nét thông minh trực tiếp *(v1.2.0)*** — nén song song từng ảnh nhúng kết hợp **tự động gộp trùng ảnh lặp (Image XObject Dedup)**, **dự báo thời gian chờ (ETA)**, **ước tính dung lượng 0ms**, và **chạy lại tức thì từ RAM**, **giữ nguyên 100% chữ vector, liên kết & dấu trang**. Benchmark thật trên sách 664.6 MB (209 trang) `200 DPI · 85%`: đạt **153.1 MB (-77%)**, nhẹ hơn cả PDF24 desktop (**162.1 MB**) gần **9 MB**.
 - **Sửa bản scan (Cân thẳng + Làm phẳng + Nén)** — tự nhận diện trang chụp nghiêng (**Auto-Deskew**) và khử bóng xám/ánh sáng bàn lệch/nền vàng (**Flatten & Remove Shadows**).
 - **Thân thiện với PDF lớn** — xử lý cuốn chiếu từng trang một để trình duyệt không bị đơ hay tràn RAM.
 
@@ -82,7 +82,7 @@
 
 Hỗ trợ **Google Chrome, Microsoft Edge, Brave, Cốc Cốc, Arc**.
 
-1. **Tải về** [`XsPDF-v1.1.0.zip`](https://github.com/HugoNguyenAn/CrispPDF/releases/download/v1.1.0/XsPDF-v1.1.0.zip) từ mục [Releases mới nhất](https://github.com/HugoNguyenAn/CrispPDF/releases/latest) và **giải nén** vào một thư mục cố định (ví dụ `Documents\XsPDF`).
+1. **Tải về** [`XsPDF-v1.2.0.zip`](https://github.com/HugoNguyenAn/CrispPDF/releases/download/v1.2.0/XsPDF-v1.2.0.zip) từ mục [Releases mới nhất](https://github.com/HugoNguyenAn/CrispPDF/releases/latest) và **giải nén** vào một thư mục cố định (ví dụ `Documents\XsPDF`).
 2. Mở trang quản lý tiện ích của trình duyệt:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`

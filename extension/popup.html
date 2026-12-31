@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      width: 310px;
+      width: 316px;
       font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -66,15 +66,35 @@
       font-weight: 600;
       cursor: pointer;
       text-align: left;
-      transition: transform .12s ease, border-color .15s ease, background .15s ease;
+      transition: transform .12s ease, border-color .15s ease, filter .15s ease;
     }
-    button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); filter: brightness(1.04); }
     button.primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border-color: transparent;
       color: #fff;
     }
-    .sub { display: block; font-size: 11px; font-weight: 400; opacity: .8; }
+    /* Green gradient starting deeper right at "press" in "Com|press" */
+    button.compress-btn {
+      background: linear-gradient(
+        90deg,
+        light-dark(#ecfdf5, #112224) 0%,
+        light-dark(#d1fae5, #112b26) 24%,
+        light-dark(#34d399, #059669) 39%,
+        light-dark(#059669, #047857) 68%,
+        light-dark(#047857, #065f46) 100%
+      );
+      border-color: light-dark(rgba(5, 150, 105, 0.45), rgba(16, 185, 129, 0.45));
+      color: light-dark(#064e3b, #ecfdf5);
+    }
+    button.compress-btn:hover {
+      border-color: #10b981;
+    }
+    button.compress-btn .title-press {
+      color: light-dark(#022c22, #ffffff);
+      text-shadow: light-dark(none, 0 1px 2px rgba(0, 0, 0, 0.25));
+    }
+    .sub { display: block; font-size: 11px; font-weight: 400; opacity: .88; }
     .ico { font-size: 17px; width: 22px; text-align: center; flex: 0 0 auto; }
     .foot {
       margin-top: 12px;
@@ -84,7 +104,16 @@
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
+    .foot a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .foot a:hover { color: var(--text); }
+    .foot-links { display: inline-flex; align-items: center; gap: 10px; }
   </style>
 </head>
 <body>
@@ -93,7 +122,7 @@
       <img src="icons/icon48.png" alt="XsPDF" />
       <span>XsPDF</span>
     </div>
-    <span class="ver">v1.1.0</span>
+    <span class="ver">v1.2.0</span>
   </div>
   <div class="badge"><span class="dot"></span> Free Forever · 100% Offline</div>
   <div class="actions">
@@ -101,14 +130,17 @@
       <span class="ico">📄</span>
       <span>Anything → XsPDF<span class="sub">100+ images, text, Markdown, HTML &amp; merge</span></span>
     </button>
-    <button id="openOptimize">
+    <button class="compress-btn" id="openOptimize">
       <span class="ico">✨</span>
-      <span>Compress, Deskew & Flatten<span class="sub">Shrink PDFs while keeping text & scans sharp</span></span>
+      <span>Com<span class="title-press">press, Deskew &amp; Flatten</span><span class="sub">Shrink PDFs while keeping text &amp; scans sharp</span></span>
     </button>
   </div>
   <div class="foot">
-    <span>Private by design</span>
-    <span>No tracking</span>
+    <span>Private · No tracking</span>
+    <span class="foot-links">
+      <a href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer" title="Star XsPDF on GitHub">★ Star</a>
+      <a href="https://ko-fi.com/hugonguyenan" target="_blank" rel="noopener noreferrer" title="Support on Ko-fi">☕ Ko-fi</a>
+    </span>
   </div>
   <script src="popup.js"></script>
 </body>
