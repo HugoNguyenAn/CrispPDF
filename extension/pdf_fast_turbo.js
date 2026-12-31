@@ -1,4 +1,4 @@
-// XsPDF v1.2.2 — Turbo Zero-Copy Binary PDF XObject Engine
+// XsPDF v1.3.0 — Turbo Zero-Copy Binary PDF XObject Engine
 // Parses classic xref PDFs directly in ~10ms (bypassing pdf-lib's 56s single-thread scan on 665MB files),
 // runs exact Image XObject deduplication, and encodes JPEGs across a true multi-core Web Worker pool.
 // Automatically returns null for unsupported PDFs (encrypted, xref streams, ObjStm) so caller falls back to pdf-lib.
@@ -335,9 +335,13 @@
       maxFallbackDim = 2200,
       grayscale = false,
       stripMeta = true,
-      appLabel = "XsPDF v1.2.2",
+      appLabel = "XsPDF v1.3.0",
       lang = "en",
-      workerCount = Math.max(2, Math.min(12, (typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 4)),
+      workerCount = (() => {
+        const hw = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 4;
+        const reserve = hw > 8 ? 2 : 1;
+        return Math.max(2, Math.min(28, hw - reserve));
+      })(),
     } = options;
 
     const isVi = lang === "vi";
@@ -515,7 +519,8 @@
       targets.push({ ...e, dw, dh, workWeight: dw * dh + 15000 });
     }
 
-    // 4) True multi-core Web Worker pool
+    // 4) True multi-core Web Worker pool with LPT (largest-first) scheduling to kill tail stragglers
+    targets.sort((a, b) => b.workWeight - a.workWeight);
     const numWorkers = Math.min(workerCount, Math.max(1, targets.length));
     const workers = [];
     const replacedStreams = new Map(); // objNum -> { bytes: Uint8Array, dw, dh }

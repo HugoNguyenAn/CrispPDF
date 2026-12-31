@@ -1,4 +1,4 @@
-// XsPDF v1.2.2 — Main Application Controller (100% Offline, MV3 CSP-safe)
+// XsPDF v1.3.0 — Main Application Controller (100% Offline, MV3 CSP-safe)
 import * as pdfjsLib from "./vendor/pdf.min.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
@@ -18,8 +18,9 @@ const I18N = {
     tabOptimize: "✨ Compress, Deskew & Flatten",
     switchToCompressHint: "Need to shrink an existing PDF? Switch to the next tab:",
     switchToCompressBtn: "Compress, Deskew & Flatten →",
-    convDropTitle: "Drop 100+ images, text, Markdown, HTML, SVG or PDFs",
-    convDropSub: "Processed one-by-one directly in your browser. Nothing is ever uploaded.",
+    convDropTitle: "Drop folders or 100+ images, text, Markdown, HTML, SVG or PDFs",
+    convDropSub: "Auto-sorted naturally (1, 2, …, 10). Processed locally in your browser — nothing uploaded.",
+    addFolder: "+ Folder",
     addMore: "+ Add files",
     clear: "Clear",
     exportSettings: "Export & Compression",
@@ -80,11 +81,7 @@ const I18N = {
     donateSub: "XsPDF is free forever with zero ads or tracking. If it saved you time or megabytes, you can buy me a coffee or give the repo a star!",
     cakeScanHint: "Scan with banking app",
     saveAsLabel: "File name",
-    quickShareLabel: "Save & Share",
     supportLabel: "Free Forever · MIT",
-    saveDrive: "Save to Drive",
-    sendGmail: "Gmail",
-    quickShareHint: "Downloads once (never duplicates) & opens Drive/Gmail beside you to drop or attach.",
     starHint: "Saved you MBs? A quick ★ helps others find XsPDF.",
     estLabel: "Est. output",
     estInlineLabel: "Estimated size",
@@ -98,8 +95,9 @@ const I18N = {
     tabOptimize: "✨ Nén PDF, Cân thẳng & Làm phẳng",
     switchToCompressHint: "Cần nén giảm file PDF có sẵn? Đổi qua tab kế bên:",
     switchToCompressBtn: "Nén PDF, Cân thẳng & Làm phẳng →",
-    convDropTitle: "Kéo thả 100+ ảnh, text, Markdown, HTML, SVG hoặc PDF",
-    convDropSub: "Xử lý cuốn chiếu từng file ngay trên trình duyệt, không gửi dữ liệu đi đâu.",
+    convDropTitle: "Kéo thả cả thư mục hoặc 100+ ảnh, text, Markdown, HTML, SVG, PDF",
+    convDropSub: "Tự sắp xếp thông minh (1, 2, …, 10). Xử lý ngay trên máy, không gửi dữ liệu đi đâu.",
+    addFolder: "+ Thư mục",
     addMore: "+ Thêm file",
     clear: "Xóa hết",
     exportSettings: "Xuất & Nén thông minh",
@@ -160,11 +158,7 @@ const I18N = {
     donateSub: "XsPDF miễn phí trọn đời, không quảng cáo hay theo dõi. Nếu công cụ giúp sếp tiết kiệm thời gian & dung lượng, hãy tặng 1 star GitHub hoặc mời ly cafe nhé!",
     cakeScanHint: "Quét bằng app ngân hàng",
     saveAsLabel: "Tên file",
-    quickShareLabel: "Lưu & Chia sẻ",
     supportLabel: "Miễn phí · MIT",
-    saveDrive: "Lưu Drive",
-    sendGmail: "Gmail",
-    quickShareHint: "Tải đúng 1 lần (không tải trùng) & mở sẵn Drive/Gmail bên cạnh để kéo thả/đính kèm.",
     starHint: "Thấy hữu ích? Tặng 1 ★ giúp nhiều người biết đến XsPDF.",
     estLabel: "Ước tính sau nén",
     estInlineLabel: "Dung lượng ước tính",
@@ -249,10 +243,6 @@ const INFO_TIPS = {
       title: "Estimated output size",
       body: "Instant 0ms conservative estimate based on your file size, DPI, and quality settings. Actual compressed size is often even smaller after exact duplicate-image merging.",
     },
-    quickShare: {
-      title: "Save to Drive & Gmail (Zero-Upload Safe)",
-      body: "Because XsPDF runs 100% offline with zero permissions or OAuth, browsers block apps from silently writing to Drive or auto-attaching local files into Gmail. XsPDF downloads your PDF only ONCE (no duplicates on repeat clicks) and opens Drive or Gmail beside you ready to drag, drop, or attach.",
-    },
   },
   vi: {
     convPreset: {
@@ -306,10 +296,6 @@ const INFO_TIPS = {
     estimate: {
       title: "Dung lượng ước tính",
       body: "Số ước tính an toàn tức thì (0ms) dựa trên dung lượng gốc, DPI và mức Quality. Kết quả thực tế thường còn nhỏ hơn nữa sau khi gộp các ảnh trùng lặp.",
-    },
-    quickShare: {
-      title: "Lưu Drive & Gmail (An toàn 100% offline)",
-      body: "Vì XsPDF chạy hoàn toàn trên máy (không xin quyền truy cập / không OAuth), trình duyệt chặn web & tiện ích tự đẩy file vào Drive hay tự đính kèm vào Gmail. XsPDF chỉ tải file PDF ĐÚNG 1 LẦN (không tải trùng khi bấm nhiều nút) và mở Drive/Gmail ngay bên cạnh để sếp kéo thả hoặc bấm kẹp giấy.",
     },
   },
 };
@@ -434,90 +420,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 4200);
 }
 
-async function copyTextQuiet(txt) {
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(txt);
-    }
-  } catch (_) {}
-}
-
-function setCloudButtonsEnabled(prefix, on) {
-  const d = document.getElementById(prefix + "DriveBtn");
-  const g = document.getElementById(prefix + "GmailBtn");
-  if (d) d.disabled = !on;
-  if (g) g.disabled = !on;
-}
-
-const savedBlobKeys = new Set();
-function makeSavedKey(blob, safeName) {
-  return `${safeName}|${blob ? blob.size : 0}`;
-}
-
-function downloadOnceIfNeeded(blob, rawName) {
-  const safeName = ensurePdfName(rawName);
-  const key = makeSavedKey(blob, safeName);
-  if (savedBlobKeys.has(key)) {
-    return { saved: safeName, alreadySaved: true };
-  }
-  triggerDownload(blob, safeName);
-  savedBlobKeys.add(key);
-  return { saved: safeName, alreadySaved: false };
-}
-
-function openSideBySide(url) {
-  try {
-    const sw = (window.screen && window.screen.availWidth) || 1440;
-    const sh = (window.screen && window.screen.availHeight) || 900;
-    const w = Math.max(520, Math.round(sw * 0.5));
-    const h = Math.max(600, Math.round(sh * 0.92));
-    const left = Math.max(0, sw - w);
-    const win = window.open(url, "_blank", `noopener,noreferrer,popup=yes,width=${w},height=${h},left=${left},top=24`);
-    if (win) return;
-  } catch (_) {}
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-async function shareViaDrive(blob, rawName) {
-  if (!blob) return;
-  const { saved, alreadySaved } = downloadOnceIfNeeded(blob, rawName);
-  await copyTextQuiet(saved);
-  const isVi = document.documentElement.lang === "vi";
-  showToast(
-    alreadySaved
-      ? (isVi
-          ? `File "${saved}" đã có sẵn trong Downloads (không tải trùng) — kéo thả vào Drive bên cạnh!`
-          : `"${saved}" is already downloaded (no duplicate) — drag it into Drive!`)
-      : (isVi
-          ? `Đã tải "${saved}" — chỉ cần kéo thả vào Google Drive vừa mở!`
-          : `Saved "${saved}" once — drag it right into Google Drive!`)
-  );
-  openSideBySide("https://drive.google.com/drive/my-drive");
-}
-
-function shareViaGmail(blob, rawName, origBytes, newBytes) {
-  if (!blob) return;
-  const { saved, alreadySaved } = downloadOnceIfNeeded(blob, rawName);
-  const isVi = document.documentElement.lang === "vi";
-  const savedPct = origBytes > 0 ? Math.round((1 - newBytes / origBytes) * 100) : 0;
-  const su = encodeURIComponent(saved.replace(/\.pdf$/i, ""));
-  const body = encodeURIComponent(
-    isVi
-      ? `Gửi file PDF: ${saved}\nDung lượng: ${fmtBytes(origBytes)} → ${fmtBytes(newBytes)} (-${savedPct}% bằng XsPDF)`
-      : `Attached PDF: ${saved}\nSize: ${fmtBytes(origBytes)} → ${fmtBytes(newBytes)} (-${savedPct}% via XsPDF)`
-  );
-  showToast(
-    alreadySaved
-      ? (isVi
-          ? `File "${saved}" đã có sẵn trong Downloads (không tải trùng) — bấm kẹp giấy trong Gmail!`
-          : `"${saved}" is already downloaded (no duplicate) — click the paperclip in Gmail!`)
-      : (isVi
-          ? `Đã tải "${saved}" — bấm kẹp giấy trong Gmail để đính kèm!`
-          : `Saved "${saved}" once — click the paperclip in Gmail to attach!`)
-  );
-  openSideBySide(`https://mail.google.com/mail/?view=cm&fs=1&su=${su}&body=${body}`);
-}
-
 function setProgress(prefix, pct, text, state = "running") {
   const box = document.getElementById(prefix + "Progress");
   const wrap = document.getElementById(prefix + "BarWrap");
@@ -625,17 +527,80 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* ================= Dropzone helper ================= */
+/* ================= Dropzone & Smart Folder helper ================= */
+const NATURAL_COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+const IGNORED_SYSTEM_FILES = /^(\.ds_store|thumbs\.db|desktop\.ini)$/i;
+const SUPPORTED_CONV_EXT = /\.(png|jpe?g|webp|bmp|gif|svg|pdf|txt|md|markdown|html?|xhtml)$/i;
+
+function isSupportedDropFile(file) {
+  const name = file.name || "";
+  if (IGNORED_SYSTEM_FILES.test(name)) return false;
+  if (file.type && (file.type.startsWith("image/") || file.type === "application/pdf" || file.type.startsWith("text/"))) return true;
+  return SUPPORTED_CONV_EXT.test(name);
+}
+
+function smartSortFiles(files) {
+  return files.slice().sort((a, b) => {
+    const pa = (a._relPath || a.webkitRelativePath || a.name || "");
+    const pb = (b._relPath || b.webkitRelativePath || b.name || "");
+    return NATURAL_COLLATOR.compare(pa, pb);
+  });
+}
+
+function readEntryRecursive(entry, prefix = "") {
+  return new Promise((resolve) => {
+    if (entry.isFile) {
+      entry.file((file) => {
+        try { file._relPath = prefix + file.name; } catch (_) {}
+        resolve([file]);
+      }, () => resolve([]));
+    } else if (entry.isDirectory) {
+      const reader = entry.createReader();
+      const out = [];
+      const readBatch = () => {
+        reader.readEntries(async (entries) => {
+          if (!entries.length) {
+            resolve(out);
+            return;
+          }
+          for (const ent of entries) {
+            const sub = await readEntryRecursive(ent, prefix + entry.name + "/");
+            for (const f of sub) out.push(f);
+          }
+          readBatch();
+        }, () => resolve(out));
+      };
+      readBatch();
+    } else {
+      resolve([]);
+    }
+  });
+}
+
+async function extractDroppedFiles(dataTransfer) {
+  const items = dataTransfer && dataTransfer.items;
+  if (items && items.length && typeof items[0].webkitGetAsEntry === "function") {
+    const collected = [];
+    for (const item of Array.from(items)) {
+      const entry = item.webkitGetAsEntry();
+      if (!entry) continue;
+      const files = await readEntryRecursive(entry);
+      for (const f of files) collected.push(f);
+    }
+    if (collected.length) return collected;
+  }
+  return dataTransfer && dataTransfer.files ? Array.from(dataTransfer.files) : [];
+}
+
 function bindDropzone(dropEl, inputEl, onFiles) {
   dropEl.addEventListener("click", () => inputEl.click());
   dropEl.addEventListener("dragover", (e) => { e.preventDefault(); dropEl.classList.add("dragover"); });
   dropEl.addEventListener("dragleave", () => dropEl.classList.remove("dragover"));
-  dropEl.addEventListener("drop", (e) => {
+  dropEl.addEventListener("drop", async (e) => {
     e.preventDefault();
     dropEl.classList.remove("dragover");
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-      onFiles(Array.from(e.dataTransfer.files));
-    }
+    const files = await extractDroppedFiles(e.dataTransfer);
+    if (files.length) onFiles(files);
   });
   inputEl.addEventListener("change", () => {
     if (inputEl.files && inputEl.files.length) onFiles(Array.from(inputEl.files));
@@ -743,23 +708,38 @@ function renderConvQueue() {
 }
 
 function addConvFiles(files) {
-  for (const file of files) {
+  const valid = files.filter(isSupportedDropFile);
+  if (!valid.length) return;
+  const sorted = smartSortFiles(valid);
+  for (const file of sorted) {
     const type = classifyFile(file);
     const thumbUrl = type === "image" && convItems.length < 150 ? URL.createObjectURL(file) : null;
     convItems.push({ id: Math.random().toString(36).slice(2), file, type, thumbUrl, rot: 0 });
   }
+  convItems.sort((a, b) => {
+    const pa = a.file._relPath || a.file.webkitRelativePath || a.file.name || "";
+    const pb = b.file._relPath || b.file.webkitRelativePath || b.file.name || "";
+    return NATURAL_COLLATOR.compare(pa, pb);
+  });
   document.getElementById("convResult").classList.remove("show");
   renderConvQueue();
 }
 
 bindDropzone(document.getElementById("convDrop"), document.getElementById("convFileInput"), addConvFiles);
+const convFolderInput = document.getElementById("convFolderInput");
+if (convFolderInput) {
+  convFolderInput.addEventListener("change", () => {
+    if (convFolderInput.files && convFolderInput.files.length) addConvFiles(Array.from(convFolderInput.files));
+    convFolderInput.value = "";
+  });
+}
+document.getElementById("convAddFolder")?.addEventListener("click", () => convFolderInput && convFolderInput.click());
 document.getElementById("convAddMore").addEventListener("click", () => document.getElementById("convFileInput").click());
 document.getElementById("convClear").addEventListener("click", () => {
   convItems.forEach((it) => { if (it.thumbUrl) URL.revokeObjectURL(it.thumbUrl); });
   convItems = [];
   convOutputBlob = null;
   convLastOrigBytes = 0;
-  setCloudButtonsEnabled("conv", false);
   document.getElementById("convResult").classList.remove("show");
   renderConvQueue();
 });
@@ -930,10 +910,8 @@ document.getElementById("convRunBtn").addEventListener("click", async () => {
     document.getElementById("convSaveName").value = ensurePdfName(outName, "Output-XsPDF.pdf");
     document.getElementById("convCompareBtn").style.display = convCompareBefore && convCompareAfter ? "" : "none";
     document.getElementById("convResult").classList.add("show");
-    setCloudButtonsEnabled("conv", true);
   } catch (err) {
     setProgress("conv", 0, "Error: " + (err && err.message ? err.message : err), "idle");
-    setCloudButtonsEnabled("conv", false);
   } finally {
     runBtn.disabled = convItems.length === 0;
   }
@@ -945,15 +923,6 @@ document.getElementById("convDownloadBtn").addEventListener("click", () => {
   const name = ensurePdfName(saveEl.value || document.getElementById("convFilename").value, "Output-XsPDF.pdf");
   saveEl.value = name;
   triggerDownload(convOutputBlob, name);
-  savedBlobKeys.add(makeSavedKey(convOutputBlob, name));
-});
-document.getElementById("convDriveBtn")?.addEventListener("click", () => {
-  const name = ensurePdfName(document.getElementById("convSaveName").value, "Output-XsPDF.pdf");
-  shareViaDrive(convOutputBlob, name);
-});
-document.getElementById("convGmailBtn")?.addEventListener("click", () => {
-  const name = ensurePdfName(document.getElementById("convSaveName").value, "Output-XsPDF.pdf");
-  shareViaGmail(convOutputBlob, name, convLastOrigBytes || convOutputBlob.size, convOutputBlob.size);
 });
 document.getElementById("convCompareBtn").addEventListener("click", () => openCompare(convCompareBefore, convCompareAfter));
 
@@ -1054,7 +1023,6 @@ function loadOptFile(files) {
   document.getElementById("optLargeNotice").style.display = file.size > 40 * 1024 * 1024 ? "block" : "none";
   document.getElementById("optSaveName").value = defaultXsPdfName(file.name);
   document.getElementById("optRunBtn").disabled = false;
-  setCloudButtonsEnabled("opt", false);
   updateOptEstimate();
 }
 
@@ -1068,7 +1036,6 @@ document.getElementById("optRemoveBtn").addEventListener("click", () => {
   document.getElementById("optLargeNotice").style.display = "none";
   document.getElementById("optResult").classList.remove("show");
   document.getElementById("optRunBtn").disabled = true;
-  setCloudButtonsEnabled("opt", false);
   updateOptEstimate();
 });
 
@@ -1076,7 +1043,6 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
   if (!optFile) return;
   const runBtn = document.getElementById("optRunBtn");
   runBtn.disabled = true;
-  setCloudButtonsEnabled("opt", false);
   document.getElementById("optResult").classList.remove("show");
 
   const t0 = performance.now();
@@ -1112,8 +1078,8 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
         srcDoc.setAuthor("");
         srcDoc.setSubject("");
         srcDoc.setKeywords([]);
-        srcDoc.setCreator("XsPDF v1.2.2");
-        srcDoc.setProducer("XsPDF v1.2.2");
+        srcDoc.setCreator("XsPDF v1.3.0");
+        srcDoc.setProducer("XsPDF v1.3.0");
       }
       setProgress("opt", 75, isVi ? "Đang đóng gói lại luồng đối tượng…" : "Re-packing object streams…", "running");
       const outBytes = await srcDoc.save({ useObjectStreams: true, addDefaultPage: false });
@@ -1134,7 +1100,7 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
         maxFallbackDim: Math.max(1600, Math.round(dpi * 11)),
         grayscale: doGray,
         stripMeta,
-        appLabel: "XsPDF v1.2.2",
+        appLabel: "XsPDF v1.3.0",
         lang: isVi ? "vi" : "en",
       };
       const progCb = (pct, msg) => setProgress("opt", pct, msg, "running");
@@ -1170,7 +1136,7 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
       const numPages = pdfDoc.numPages;
       const writer = new PdfStreamWriter({
         title: stripMeta ? "" : optFile.name.replace(/\.pdf$/i, ""),
-        creator: "XsPDF v1.2.2",
+        creator: "XsPDF v1.3.0",
         producer: "XsPDF Offline Engine",
       });
 
@@ -1254,10 +1220,8 @@ document.getElementById("optRunBtn").addEventListener("click", async () => {
     document.getElementById("optSaved").textContent = savedPct > 0 ? `-${savedPct}%` : savedPct < 0 ? `+${Math.abs(savedPct)}%` : "0%";
     document.getElementById("optSaveName").value = defaultXsPdfName(optFile.name);
     document.getElementById("optResult").classList.add("show");
-    setCloudButtonsEnabled("opt", true);
   } catch (err) {
     setProgress("opt", 0, "Error: " + (err && err.message ? err.message : err), "idle");
-    setCloudButtonsEnabled("opt", false);
   } finally {
     runBtn.disabled = !optFile;
   }
@@ -1269,21 +1233,6 @@ document.getElementById("optDownloadBtn").addEventListener("click", () => {
   const name = ensurePdfName(saveEl.value, defaultXsPdfName(optFile.name));
   saveEl.value = name;
   triggerDownload(optOutputBlob, name);
-  savedBlobKeys.add(makeSavedKey(optOutputBlob, name));
-});
-document.getElementById("optDriveBtn")?.addEventListener("click", () => {
-  if (!optOutputBlob || !optFile) return;
-  const saveEl = document.getElementById("optSaveName");
-  const name = ensurePdfName(saveEl.value, defaultXsPdfName(optFile.name));
-  saveEl.value = name;
-  shareViaDrive(optOutputBlob, name);
-});
-document.getElementById("optGmailBtn")?.addEventListener("click", () => {
-  if (!optOutputBlob || !optFile) return;
-  const saveEl = document.getElementById("optSaveName");
-  const name = ensurePdfName(saveEl.value, defaultXsPdfName(optFile.name));
-  saveEl.value = name;
-  shareViaGmail(optOutputBlob, name, optFile.size, optOutputBlob.size);
 });
 document.getElementById("optCompareBtn").addEventListener("click", () => openCompare(optCompareBefore, optCompareAfter));
 document.getElementById("optRerunBtn")?.addEventListener("click", () => {

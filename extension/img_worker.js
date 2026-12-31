@@ -1,6 +1,20 @@
-// XsPDF v1.2.2 — Dedicated Multi-Core Image Compression Worker (MV3 CSP-safe)
-// Runs decode -> resize -> JPEG encode completely off the main thread using OffscreenCanvas.
+// XsPDF v1.3.0 — Dedicated Multi-Core Image Compression Worker (MV3 CSP-safe)
+// Runs decode -> resize -> JPEG encode completely off the main thread using a reused OffscreenCanvas.
 "use strict";
+
+let _canvas = null;
+let _ctx = null;
+
+function getCanvas(w, h) {
+  if (!_canvas) {
+    _canvas = new OffscreenCanvas(w, h);
+    _ctx = _canvas.getContext("2d", { alpha: false });
+  } else {
+    if (_canvas.width !== w) _canvas.width = w;
+    if (_canvas.height !== h) _canvas.height = h;
+  }
+  return { canvas: _canvas, ctx: _ctx };
+}
 
 self.onmessage = async (ev) => {
   const { id, jpegBuf, w, h, dw, dh, quality, grayscale, wantCompare } = ev.data;
@@ -20,8 +34,8 @@ self.onmessage = async (ev) => {
       bmp = await createImageBitmap(origBlob);
     }
 
-    const canvas = new OffscreenCanvas(dw, dh);
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const { canvas, ctx } = getCanvas(dw, dh);
+    ctx.filter = "none";
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, dw, dh);
     if (grayscale) ctx.filter = "grayscale(1)";

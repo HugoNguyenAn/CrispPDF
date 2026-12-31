@@ -310,7 +310,10 @@
       stripMeta = true,
       appLabel = "XsPDF v1.2.0",
       lang = "en",
-      concurrency = Math.max(2, Math.min(8, (typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 4)),
+      concurrency = (() => {
+        const hw = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 4;
+        return Math.max(2, Math.min(20, hw - 1));
+      })(),
     } = options;
 
     const isVi = lang === "vi";

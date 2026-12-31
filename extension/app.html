@@ -12,7 +12,7 @@
       <div class="brand">
         <img src="icons/icon48.png" alt="XsPDF" />
         <div>
-          <h1>XsPDF <span class="ver-pill">v1.2.2</span></h1>
+          <h1>XsPDF <span class="ver-pill">v1.3.0</span></h1>
           <small data-i18n="tagline">Convert anything to crisp PDF, compress large files, deskew &amp; flatten — 100% offline</small>
         </div>
       </div>
@@ -53,29 +53,21 @@
           <div class="dz-title" data-i18n="convDropTitle">Drop 100+ images, text, Markdown, HTML, SVG or PDFs</div>
           <div class="dz-sub" data-i18n="convDropSub">Processed one-by-one directly in your browser. Nothing is ever uploaded.</div>
           <input type="file" id="convFileInput" multiple accept="image/*,.txt,.md,.markdown,.html,.htm,.svg,.pdf,application/pdf,text/*" />
+          <input type="file" id="convFolderInput" webkitdirectory directory multiple />
         </div>
 
         <div class="queue-head">
           <span id="convCount">0 files queued</span>
           <div>
+            <button class="btn-ghost" id="convAddFolder" type="button" data-i18n="addFolder">+ Folder</button>
             <button class="btn-ghost" id="convAddMore" type="button" data-i18n="addMore">+ Add files</button>
             <button class="btn-ghost" id="convClear" type="button" data-i18n="clear">Clear</button>
           </div>
         </div>
         <div class="queue-list" id="convQueue"></div>
 
-        <!-- Quick Share & Support strip -->
+        <!-- Support strip -->
         <div class="quick-strip" id="convQuickStrip">
-          <div class="quick-group">
-            <button class="btn-cloud" id="convDriveBtn" type="button" disabled title="Save file and open Google Drive">
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#0F9D58" d="M7.7 3.5L2 13.4l3.1 5.3L10.8 8.8z"/><path fill="#4285F4" d="M10.8 8.8l5.7 9.9H22L16.3 8.8z"/><path fill="#F4B400" d="M16.3 8.8H7.7L10.8 3.5h5.5z"/><path fill="#4285F4" d="M8.2 14l-3.1 4.7h11.4L19.6 14z" opacity=".92"/></svg>
-              <span data-i18n="saveDrive">Save to Drive</span>
-            </button>
-            <button class="btn-cloud" id="convGmailBtn" type="button" disabled title="Open Gmail compose (no duplicate download)">
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 3.2L12 13 4 8.2V7l8 4.8L20 7v1.2z"/></svg>
-              <span data-i18n="sendGmail">Gmail</span>
-            </button>
-          </div>
           <div class="quick-group support-links">
             <a class="btn-support star-btn" href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer">
               <span>★</span> <span data-i18n="starCta">Star on GitHub</span>
@@ -270,23 +262,9 @@
           </div>
         </div>
 
-        <!-- Quick Share & Support Card filling left-column space cleanly -->
+        <!-- Support Card filling left-column space cleanly -->
         <div class="card quick-card">
           <div class="quick-card-row">
-            <div class="quick-col">
-              <div class="quick-label title-with-info"><span data-i18n="quickShareLabel">Save &amp; Share</span><button type="button" class="info-btn" data-info="quickShare" aria-label="Info" aria-expanded="false">i</button></div>
-              <div class="quick-group">
-                <button class="btn-cloud" id="optDriveBtn" type="button" disabled title="Save file and open Google Drive">
-                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#0F9D58" d="M7.7 3.5L2 13.4l3.1 5.3L10.8 8.8z"/><path fill="#4285F4" d="M10.8 8.8l5.7 9.9H22L16.3 8.8z"/><path fill="#F4B400" d="M16.3 8.8H7.7L10.8 3.5h5.5z"/><path fill="#4285F4" d="M8.2 14l-3.1 4.7h11.4L19.6 14z" opacity=".92"/></svg>
-                  <span data-i18n="saveDrive">Save to Drive</span>
-                </button>
-                <button class="btn-cloud" id="optGmailBtn" type="button" disabled title="Open Gmail compose (no duplicate download)">
-                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 3.2L12 13 4 8.2V7l8 4.8L20 7v1.2z"/></svg>
-                  <span data-i18n="sendGmail">Gmail</span>
-                </button>
-              </div>
-              <small class="quick-hint" data-i18n="quickShareHint">100% offline — saves the PDF locally &amp; opens Drive/Gmail ready to drop or attach.</small>
-            </div>
             <div class="quick-col support-col">
               <div class="quick-label" data-i18n="supportLabel">Free Forever · MIT</div>
               <div class="quick-group support-links">
@@ -381,7 +359,7 @@
     </section>
 
     <footer class="app-foot">
-      <span>XsPDF v1.2.2 · Free Forever · MIT Open Source · Zero Tracking</span>
+      <span>XsPDF v1.3.0 · Free Forever · MIT Open Source · Zero Tracking</span>
       <span class="app-foot-links">
         <a href="https://github.com/HugoNguyenAn/CrispPDF" target="_blank" rel="noopener noreferrer" data-i18n="starCta">Star on GitHub</a>
         <span>·</span>

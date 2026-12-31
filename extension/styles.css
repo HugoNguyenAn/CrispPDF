@@ -529,7 +529,7 @@ body {
   padding-top: 14px;
   border-top: 1px solid var(--border);
 }
-.btn-cloud, .btn-support {
+.btn-support {
   height: 36px;
   padding: 0 12px;
   border-radius: 10px;
@@ -546,12 +546,11 @@ body {
   white-space: nowrap;
   transition: transform .12s ease, border-color .15s ease, background .15s ease, opacity .15s ease;
 }
-.btn-cloud:hover:not(:disabled), .btn-support:hover {
+.btn-support:hover {
   transform: translateY(-1px);
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-.btn-cloud:disabled { opacity: .48; cursor: not-allowed; }
 .star-btn:hover { border-color: #eab308; background: light-dark(#fef9c3, #3b300d); color: light-dark(#854d0e, #fde047); }
 .donate-btn:hover { border-color: #f97316; background: light-dark(#ffedd5, #3a1f0f); color: light-dark(#c2410c, #fdba74); }
 
